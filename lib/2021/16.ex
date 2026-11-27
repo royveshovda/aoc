@@ -124,7 +124,7 @@ aoc 2021, 16 do
         # Next 15 bits = total length of sub-packets in bits
         <<length::binary-size(15), rest::binary>> = rest
         length = String.to_integer(length, 2)
-        <<sub_bits::binary-size(length), rest::binary>> = rest
+        <<sub_bits::binary-size(^length), rest::binary>> = rest
         {parse_all_packets(sub_bits), rest}
 
       "1" ->

@@ -70,7 +70,7 @@ aoc 2020, 14 do
     |> Enum.reduce(val, fn
       {"X", _bit}, acc -> acc
       {"1", bit}, acc -> acc ||| (1 <<< bit)
-      {"0", bit}, acc -> acc &&& ~~~(1 <<< bit)
+      {"0", bit}, acc -> acc &&& Bitwise.bnot(1 <<< bit)
     end)
   end
 
@@ -107,7 +107,7 @@ aoc 2020, 14 do
       {"X", bit}, addrs ->
         # Floating - generate both 0 and 1
         Enum.flat_map(addrs, fn a ->
-          [a &&& ~~~(1 <<< bit), a ||| (1 <<< bit)]
+          [a &&& Bitwise.bnot(1 <<< bit), a ||| (1 <<< bit)]
         end)
     end)
   end

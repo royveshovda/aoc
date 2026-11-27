@@ -106,7 +106,7 @@ aoc 2015, 7 do
 
   defp eval_operation(circuit, {:not, wire}, cache) do
     {val, new_cache} = get_value(circuit, wire, cache)
-    {~~~val, new_cache}
+    {Bitwise.bnot(val), new_cache}
   end
 
   defp eval_operation(circuit, {:and, a, b}, cache) do

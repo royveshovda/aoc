@@ -10,8 +10,11 @@ erl_crash.dump
 .elixir_ls/
 
 
-# Ignore inputs
-input/
+# Puzzle inputs and text must not be published (AoC policy)
+input
+puzzles/
+submissions/
+logs/
 
 # The directory Mix will write compiled artifacts to.
 /_build/
