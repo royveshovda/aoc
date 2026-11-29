@@ -34,6 +34,10 @@ checkout of the repository. In a rehearsal the task that started you names it.
    are not on this machine, and says nothing about today.
 7. Do not change any scheduled task or app setting. If one needs changing,
    say so in the final message.
+8. Run `mix aoc.submit ...`, `git push ...` and `gh pr create ...` each as a
+   single plain command: no `cd`, `&&`, `;` or pipe on the same line, and not
+   `git -C`. The Mac's permission rules allow exactly these command forms,
+   and a combined line does not match them.
 
 ## Steps
 
@@ -178,8 +182,9 @@ Stop all solving 150 minutes after you started, whatever the state.
 4. Commit the solution on BRANCH and push it:
    ```bash
    git add lib/YEAR/DAY.ex test/YEAR/DAY_test.exs
-   git commit -q -m "YEAR day DAY" && git push -q -u origin BRANCH
+   git commit -q -m "YEAR day DAY"
    ```
+   Then push, as a command of its own: `git push -q -u origin BRANCH`.
    Commit only these two files. Toolbox notes are handled in step 8.
 5. Open the pull request, unless one exists for BRANCH already:
    write a short description to `logs/reports/YEAR_DAY_pr.md`, then
@@ -224,8 +229,10 @@ shows only files you meant to change. Then:
 ```bash
 git add <explicit paths>
 git commit -q -m "runner: <what changed and why> (after YEAR day DAY)"
-git pull -q --ff-only && git push -q origin main
+git pull -q --ff-only
 ```
+
+Then push, as a command of its own: `git push -q origin main`.
 
 Use `toolbox: <technique> (YEAR day DAY)` as the message for toolbox notes.
 If nothing needs changing, change nothing. If the push fails, leave the

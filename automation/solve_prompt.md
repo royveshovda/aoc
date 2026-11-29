@@ -63,6 +63,8 @@ that are not on this machine, and tells you nothing about today's puzzle.
    If the real input has not finished after about 15 seconds, the approach is
    wrong: stop, rethink, and do not wait for it.
 5. Submit at once: `mix aoc.submit -y {{YEAR}} -d {{DAY}} -p <part> <answer>`.
+   Run it as a single plain command, with no `cd`, `&&`, `;` or pipe on the
+   same line: the Mac's permission rule allows exactly this command form.
    - Exit 0: correct. For part 1 the command also prints the part 2 text and
      saves any new examples; start part 2 from that output.
    - Exit 1: wrong. Re-read the puzzle text, use the too high/too low hint,

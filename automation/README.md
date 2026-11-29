@@ -52,7 +52,13 @@ under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
   `automation/daily_task.md`, step 5.
 - **Permissions:** the tasks run in the app's Auto mode. The limits on what
   a run may do are the hard rules in `daily_task.md` and `solve_prompt.md`;
-  there is no tool allowlist as with the CLI runner.
+  there is no tool allowlist as with the CLI runner. So that Auto mode's
+  classifier cannot stop the three outward actions, `~/.claude/settings.json`
+  on the Mac should allow them explicitly (the owner adds this, not a run):
+  ```json
+  { "permissions": { "allow": ["Bash(mix aoc.submit *)", "Bash(git push *)", "Bash(gh pr create *)"] } }
+  ```
+  The prompts run these as single plain commands so that the rules match.
 - **Start time:** check the task's next run in the app after any change to
   its schedule. If the delay changes, adjust the cron minute so that the run
   starts three to four minutes before 06:00.
