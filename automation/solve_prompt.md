@@ -34,6 +34,11 @@ goes to them later. Then go straight to step 1; it waits for the unlock.
 Speed matters from the unlock until the second star. Until then: no
 refactoring, no extra tests, no toolbox notes, no report.
 
+Run only this day's test file, `mix test test/{{YEAR}}/{{DAY}}_test.exs`,
+before and after submitting. Never run a bare `mix test`, a whole year, or
+another day's tests: the full suite is more than 260 files, needs inputs
+that are not on this machine, and tells you nothing about today's puzzle.
+
 1. Run `mix aoc.start -y {{YEAR}} -d {{DAY}}` with a Bash timeout of
    600000 ms. It sleeps until the unlock, fetches the puzzle, the input and
    the examples, creates the skeleton and test, and prints the puzzle text and
@@ -90,7 +95,8 @@ within rule 5.
 ## After the stars
 
 7. Add `p1 real input` and `p2 real input` tests that assert the accepted
-   answers, matching earlier days. The whole test file must pass.
+   answers, matching earlier days. This day's test file must pass as a whole
+   (`mix test test/{{YEAR}}/{{DAY}}_test.exs`, nothing wider).
 8. If you used a technique that is not in `toolbox/` yet, add a short entry
    to the right file and to `toolbox/day_specific_patterns.md`.
 9. Run `mix aoc.timeline -y {{YEAR}} -d {{DAY}}` and write

@@ -28,6 +28,10 @@ checkout of the repository. In a rehearsal the task that started you names it.
 5. Solutions go to `main` only through a pull request (step 7). Changes to the
    runner go straight to `main`, but only in step 8 and within its limits.
 6. Do not edit the solution or test file while the solver is working on them.
+   Run only the tests a step names: the day's test file, or
+   `test/aoc_client_test.exs` for runner changes. Never a bare `mix test`,
+   a whole year, or other days: the full suite is slow, needs inputs that
+   are not on this machine, and says nothing about today.
 7. Do not change any scheduled task or app setting. If one needs changing,
    say so in the final message.
 
@@ -165,7 +169,8 @@ Stop all solving 150 minutes after you started, whatever the state.
 ### 7. Finish the day: pull request
 
 1. `mix aoc.status -y YEAR -d DAY` for the final star count.
-2. `mix test test/YEAR/DAY_test.exs` must pass. Fix the test file if needed.
+2. `mix test test/YEAR/DAY_test.exs` must pass (only this file). Fix the
+   test file if needed.
 3. Check the report `logs/reports/YEAR_DAY.md`: it exists and follows the
    template in `automation/solve_prompt.md`. Write or repair it if needed.
    Its Timeline section comes from `mix aoc.timeline -y YEAR -d DAY`. The

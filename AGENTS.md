@@ -8,7 +8,7 @@ Elixir AoC workspace using `advent_of_code_utils` for input fetching/boilerplate
 
 For each day solved:
 1. **Implement examples as doctests** in solution file
-2. **Verify with tests**: `mix test test/YYYY/DD_test.exs`
+2. **Verify with tests**: `mix test test/YYYY/DD_test.exs` (only that day's file; do not run the full suite while solving a day)
 3. **Document learnings**: Save patterns to `toolbox/` folder
 
 ## Project Structure
@@ -148,7 +148,7 @@ mix local.hex --force
 mix aoc                    # New day
 mix aoc -y 2024 -d 1       # Specific day
 iex -S mix                 # Interactive
-mix test                   # All tests
+mix test                   # All tests (slow, needs every year's input; never while solving a day)
 mix run run_days.exs 2019 1 25  # Run year
 mix aoc.start / aoc.status / aoc.submit   # Fetch at unlock, progress, guarded submit
 automation/daily_task.md   # Unattended daily run (Claude app task, see automation/README.md)
