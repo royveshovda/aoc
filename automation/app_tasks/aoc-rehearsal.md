@@ -8,7 +8,7 @@ Rehearsal of the unattended Advent of Code run. Nobody is watching: do not ask q
 - MAIN = `REPO_PATH` (the real checkout; public GitHub repository).
 - WT = `REPO_PATH/logs/dryrun-wt` (throwaway worktree, created below).
 
-Nothing may be posted to adventofcode.com, committed or pushed. If a step fails in a way you cannot fix, clean up (step 4), say exactly what failed in your final message, and stop.
+The toolbox may still describe this day's technique, and the models may know past puzzles, so rehearsal times are optimistic. Nothing may be posted to adventofcode.com, committed or pushed. If a step fails in a way you cannot fix, clean up (step 4), say exactly what failed in your final message, and stop.
 
 ## Hard rules
 
@@ -24,7 +24,7 @@ Nothing may be posted to adventofcode.com, committed or pushed. If a step fails 
 1. Check that `git -C REPO_PATH status --porcelain` prints nothing; if it does, stop and report what is dirty. If `mix` or `elixir` is not found, prefix commands with `PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"`.
 2. Create the worktree (replace YEAR and DAY with the numbers above):
    ```bash
-   cd REPO_PATH && mkdir -p logs/dryrun && BR="dryrun/YEAR-DAY-$(date +%s)" && echo "$BR" > logs/dryrun/branch.txt && git worktree add -q -b "$BR" logs/dryrun-wt HEAD && cd logs/dryrun-wt && ln -s REPO_PATH/.env .env && rm -f lib/YEAR/DAY.ex test/YEAR/DAY_test.exs && sed -i '' "/(Day DAY)/d" toolbox/day_specific_patterns.md
+   cd REPO_PATH && mkdir -p logs/dryrun && BR="dryrun/YEAR-DAY-$(date +%s)" && echo "$BR" > logs/dryrun/branch.txt && git worktree add -q -b "$BR" logs/dryrun-wt HEAD && cd logs/dryrun-wt && ln -s REPO_PATH/.env .env && rm -f lib/YEAR/DAY.ex test/YEAR/DAY_test.exs && sed -i '' -e '/^## YEAR/,/^## /{' -e '/(Day DAY)/d' -e '}' toolbox/day_specific_patterns.md
    ```
    Then switch rehearsal mode on: `touch REPO_PATH/logs/dryrun-wt/.aoc_dry_run`. Note the time now as the start of the rehearsal.
 3. Read `automation/daily_task.md` in WT and follow it as a **rehearsal** (its "Rehearsal" section lists the differences), with REPO = WT and the YEAR and DAY above. Run every command from WT.

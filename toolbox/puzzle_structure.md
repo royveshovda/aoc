@@ -29,10 +29,13 @@ finish. Technique details are in the other toolbox files ([index](README.md)).
 
 ## Two minutes before writing code
 
-1. **Read all of it once**, including the example walk-through. Most wrong
-   answers come from a skipped sentence: inclusive or exclusive ranges, what
-   happens on ties, reading order, wrap-around, whether things move at the same
-   time or in turn, whether the start counts.
+1. **Read all of it, prose and example side by side.** Do not skim: rules
+   hide in the story text. Most wrong answers come from a skipped sentence:
+   inclusive or exclusive ranges, what happens on ties, reading order,
+   wrap-around, whether things move at the same time or in turn, whether the
+   start counts. Be able to say what the input represents, exactly what is
+   asked, and how the example gets from one to the other. Where the text
+   leaves a term or a degenerate case undefined, the example decides it.
 2. **Look at the input shape** (`mix aoc.start` prints it): number of lines,
    line width, value ranges, number of sections. Then size the search:
 
@@ -48,6 +51,22 @@ finish. Technique details are in the other toolbox files ([index](README.md)).
 3. **Name the problem type** and pick the technique from the
    [selection guide](README.md#algorithm-selection-guide). If two techniques
    fit, take the simpler one that is fast enough for the sizes above.
+   Tell-tale signs:
+
+   | Sign in the text or input | Usual technique |
+   |---|---|
+   | every step costs the same | BFS |
+   | steps have different costs | Dijkstra, with direction or tool in the state if it matters |
+   | the same sub-question comes up again and again | memoization or bottom-up DP |
+   | a map that wraps or repeats forever | modular arithmetic on the coordinates |
+   | coordinates that are negative, unbounded or huge | a map or set of points, or coordinate compression, never an array |
+   | things inside things inside things | recursion |
+   | codes made of two symbols | binary numbers in disguise |
+   | ranges that overlap | sort, then merge in one sweep |
+   | groups that join up | union-find or flood fill |
+   | "before" and "after" rules | topological sort |
+   | an absurd number of rounds | find the cycle. The state is everything that decides the next step; check that the period is not doubled by a parity effect |
+   | no formula in sight | compute small cases and look at the differences between them |
 4. **If it looks NP-hard, look again.** Packing, longest path, travelling
    salesman and exact cover appear, but the input always makes them easy:
    few items, a special graph shape, or a simple bound that already decides it
@@ -71,7 +90,11 @@ Write part 1 so that these changes are cheap, without building for them:
   number instead of many (2025 day 6).
 
 Keep parsing separate from the logic, and pass the varying thing (step count,
-operator set, size) as a parameter. That covers most twists.
+operator set, size) as a parameter. That covers most twists. Parse everything
+the input offers even if part 1 ignores some of it, and have helpers return
+the full result (the list, the path) rather than only its count: part 2 often
+needs what part 1 threw away. Beyond that, solve part 1 the simple way. Do
+not build for a part 2 you are guessing at.
 
 ## Properties the input often has
 
@@ -87,7 +110,11 @@ Check with a quick `mix run` one-liner when the general case looks too hard:
 - An assembly-like program that computes something simple slowly: read it,
   then compute the result directly (2018 days 19 and 21).
 
-A solution may rely on such a property. Say so in the report.
+A solution may rely on such a property. Say so in the report, and assert the
+property in the code (a pattern match or a `raise`) so that a wrong assumption
+fails loudly instead of producing a wrong answer. Such a solution can be right
+for the real input and wrong for the example, which lacks the property; then
+check the example with a plain brute force instead.
 
 ## When the real input is wrong but the example passes
 
@@ -103,9 +130,34 @@ causes:
 - Edges and corners of the grid, wrap-around, the start cell.
 - A rule that the example never triggers. Re-read the text for it.
 - Use the "too high" or "too low" hint to decide which rule is over- or
-  under-counting, then walk the example by hand against the text.
+  under-counting, then walk the example by hand against the text. Too high is
+  often something counted twice.
+- After a rewrite for speed, check that the example and the accepted part 1
+  answer still come out the same.
 
-Never change the answer by hand. Find the misread rule.
+Never change the answer by hand. Find the misread rule. Print intermediate
+states and compare them with the example's walk-through, or shrink the input
+to the smallest case that goes wrong. Each wrong answer also costs a waiting
+time that grows, so a minute of checking is cheaper than a guess.
+
+## When it is too slow
+
+1. Estimate the number of steps before optimising anything: sizes multiplied
+   out, as in the table above. That shows which loop is the problem.
+2. Change the algorithm, not the constants: a formula, a cycle, memoization,
+   a better data structure (`MapSet`, a heap), or pruning from the far end.
+3. Only then look at constant factors.
+
+## What solvers like you tend to get wrong
+
+Notes from published experiments with LLM solvers on this event:
+
+- The first draft is correct but brute force. Do the size estimate before
+  running it on the real input.
+- Edge cases are missed: the empty case, the first and last element, ties.
+- Shortcuts in the input's structure are not noticed unless looked for. Look
+  for them (see "Properties the input often has").
+- Parsing ends up tangled into the logic, which makes part 2 a rewrite.
 
 ## Odd formats
 
@@ -114,3 +166,22 @@ Never change the answer by hand. Find the misread rule.
   2022 day 10).
 - **The last day** has one puzzle. Its second star is a button that needs
   every other star of the year.
+
+## Sources
+
+- The event's own [about page](https://adventofcode.com/2026/about): the
+  15-second guarantee, the debugging advice, and the event length.
+- Write-ups by fast solvers:
+  [betaveros](https://blog.vero.site/post/advent-leaderboard),
+  [mcpower](https://gist.github.com/mcpower/87427528b9ba5cac6f0c679370789661),
+  [Kevin Yap](https://kevinyap.ca/2019/12/going-fast-in-advent-of-code/).
+- General guides:
+  [worthe-it](https://worthe-it.co.za/blog/2024-02-26-my-approach-to-advent-of-code-puzzles.html),
+  [hamatti](https://hamatti.org/posts/tips-for-advent-of-code/),
+  [Auth0](https://auth0.com/blog/advent-of-code-tips-tricks/),
+  [eScience Center](https://blog.esciencecenter.nl/posts/2024-12-03---tackling-advent-of-code),
+  [abnew123](https://abnew123.substack.com/p/advent-of-code-2023-part-5).
+- LLM solvers on AoC:
+  [Norvig](https://github.com/norvig/pytudes/blob/main/ipynb/Advent-2025-AI.ipynb),
+  [Ronacher](https://lucumr.pocoo.org/2025/12/23/advent-of-slop/).
+- This repository's own notes in [day_specific_patterns.md](day_specific_patterns.md).

@@ -129,14 +129,18 @@ You are the advisor. While the solver runs:
    - **Then, within about two minutes:** extend it to at most 25 lines with
      the traps in the real input and how part 2 is likely to change things.
    The solver reads the file only if it needs to, so be direct and specific.
-   Do not write code for it.
+   Do not write code for it. The advice is a fallback for hard days: on an
+   easy day the solver has submitted before you finish, and that is fine.
 4. Wait for part 2 the same way
    (`until grep -q "part 2" puzzles/YEAR_DAY.md; do sleep 5; done`, repeated
    if it times out), then append a part 2 section of at most 15 lines.
 
-The Agent tool tells you when the solver's turn ends; you do not need to poll
-for it. A plain `sleep` command may be refused; wait on a condition instead,
-as above.
+The Agent tool tells you when the solver's turn ends. A plain `sleep`
+command may be refused, so when you have nothing left to do, wait on a
+condition instead: `until [ -s logs/reports/YEAR_DAY.md ]; do sleep 10; done`
+(Bash timeout 600000 ms, repeated if it times out). The solver still works
+for a short while after the report appears; wait for its turn to end before
+step 7.
 
 When the solver's turn ends (stop any wait from the list above first):
 
@@ -258,8 +262,10 @@ DAY. Differences from a real run:
 - Step 5: add to the brief: "This is a rehearsal; `DRY RUN` in the output is
   expected. Do not look at any existing solution for this day in git history
   or outside REPO."
-- Step 7: no commit, no push and no pull request. Still write the report
-  and the pull request description file.
-- Step 8: no commit and no push. Write everything as proposals to
-  `logs/improvements.md` in REPO.
+- Step 7: no commit, no push, no pull request and no `git checkout`. Still
+  write the report and the pull request description file.
+- Step 8: no commit, no push and no `git checkout`. Write everything as
+  proposals to `logs/improvements.md` in REPO.
+- A rehearsal never switches branches. Once a part is "accepted",
+  `mix aoc.status` shows its answer, as on a real day.
 - Step 9: as on a real day, without the pull request link.

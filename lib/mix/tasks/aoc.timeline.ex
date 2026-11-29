@@ -47,6 +47,8 @@ defmodule Mix.Tasks.Aoc.Timeline do
         {at, _, _} -> at
       end
 
+    Mix.shell().info("Times are mm:ss from the fetch of the puzzle.")
+
     for {at, name, detail} <- events do
       Mix.shell().info(
         String.trim_trailing("#{offset(DateTime.diff(at, zero))}  #{name}  #{detail}")

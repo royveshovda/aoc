@@ -19,8 +19,8 @@ the schedule now lives in the app as scheduled tasks. `run_day.sh`,
 - `git push` to `origin` works. The remote is HTTPS with the macOS keychain,
   not SSH.
 - System sleep is off.
-- `automation/preflight.sh`: everything passes except the two `claude` CLI
-  checks and the launchd warning, which do not apply here.
+- `automation/preflight.sh` passes (it warns that the `claude` CLI is
+  missing, which is expected here).
 - Live page parsing, which the development Mac could not test: 2025 day 1
   parses as solved with two answers, and the 2025 day 12 final-day page is
   understood.

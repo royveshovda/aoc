@@ -101,8 +101,8 @@ and it is gitignored.
    cookie, the live page parsing and git push. On a fresh machine first fetch
    the 2025 inputs it tests against:
    `for d in $(seq 1 12); do mix aoc.get -y 2025 -d $d; done`.
-   The two `claude` CLI checks and the launchd warning only matter for the
-   launchd runner below.
+   It should end with *Preflight passed*; a warning about the missing
+   `claude` CLI is expected with app scheduling.
 5. Keep the Mac awake (`sudo pmset -a sleep 0`) and the Claude app open.
 6. Create the two tasks in the Claude app from the prompts in
    [app_tasks/](app_tasks/), with the checkout's path filled in. The daily
