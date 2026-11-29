@@ -79,7 +79,7 @@ if [[ "$STATUS" == *'"logged_in":false'* ]]; then
   notify "AoC session cookie has expired. Refresh AOC_TOKEN in $REPO/.env"
   exit 1
 fi
-if [[ $DRY_RUN -eq 0 && "$STATUS" == *'"parts_solved":2'* && -f "reports/$YEAR/$DAY.md" ]]; then
+if [[ $DRY_RUN -eq 0 && "$STATUS" == *'"parts_solved":2'* && -f "logs/reports/${YEAR}_${DAY}.md" ]]; then
   echo "Already done."; exit 0
 fi
 
@@ -94,20 +94,20 @@ if [[ $DRY_RUN -eq 1 ]]; then
   CLEANUP+=("cd '$REPO'; git worktree remove --force '$WT'; git branch -q -D '$BRANCH'")
   ln -s "$REPO/.env" "$WT/.env"
   mkdir -p "$WT/input" && cp "$REPO"/input/"${YEAR}_${DAY}"*.txt "$WT/input/" 2>/dev/null || true
-  rm -f "$WT/lib/$YEAR/$DAY.ex" "$WT/test/$YEAR/${DAY}_test.exs" "$WT/reports/$YEAR/$DAY.md"
+  rm -f "$WT/lib/$YEAR/$DAY.ex" "$WT/test/$YEAR/${DAY}_test.exs"
   cd "$WT"
   mix deps.get >/dev/null
+  # Rehearsal mode: the mix tasks hide the answers and compare instead of posting.
+  touch "$WT/.aoc_dry_run"
   PROMPT+="
 
 ## DRY RUN OVERRIDE (takes precedence over the steps above)
 
-This is a rehearsal on a day that is already solved. Do not run
-\`mix aoc.submit\`, \`git commit\` or \`git push\`. Wherever the steps say to
-submit, compare your answer with the accepted answer for that part in the
-\`answers\` field of \`mix aoc.status\` instead: equal means correct, different
-means wrong (and counts toward rule 4). Part 2 is already visible in the
-puzzle file. Still write the report, and finish by printing the report path."
-  EXTRA_DENY=("Bash(mix aoc.submit:*)" "Bash(git commit:*)" "Bash(git push:*)")
+This is a rehearsal on a day that is already solved, in rehearsal mode:
+\`DRY RUN\` in the output is expected, and \`mix aoc.submit\` compares your
+answer with the accepted one instead of posting it. Do not run \`git commit\`
+or \`git push\`. Still write the report, and finish by printing the report path."
+  EXTRA_DENY=("Bash(git commit:*)" "Bash(git push:*)")
 fi
 
 # Hard wall-clock limit without needing GNU coreutils.
@@ -125,7 +125,7 @@ set -e
 
 if [[ $DRY_RUN -eq 1 ]]; then
   mkdir -p "$REPO/logs/dryrun"
-  [[ -f "reports/$YEAR/$DAY.md" ]] && cp "reports/$YEAR/$DAY.md" "$REPO/logs/dryrun/${YEAR}_${DAY}_report.md"
+  [[ -f "logs/reports/${YEAR}_${DAY}.md" ]] && cp "logs/reports/${YEAR}_${DAY}.md" "$REPO/logs/dryrun/${YEAR}_${DAY}_report.md"
   [[ -f "lib/$YEAR/$DAY.ex" ]] && cp "lib/$YEAR/$DAY.ex" "$REPO/logs/dryrun/${YEAR}_${DAY}.ex"
   echo "Dry run finished (claude exit $CLAUDE_EXIT). Artifacts in logs/dryrun/."
   exit $CLAUDE_EXIT
@@ -134,4 +134,4 @@ fi
 FINAL="$(mix aoc.status -y "$YEAR" -d "$DAY" | tail -1)"
 echo "final: $FINAL (claude exit $CLAUDE_EXIT)"
 STARS="$(sed -E 's/.*"parts_solved":([0-9]).*/\1/' <<<"$FINAL")"
-notify "Stars: $STARS/2. Report: https://github.com/royveshovda/aoc/blob/main/reports/$YEAR/$DAY.md"
+notify "Stars: $STARS/2. Report: $REPO/logs/reports/${YEAR}_${DAY}.md"

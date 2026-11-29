@@ -29,6 +29,6 @@ defmodule Mix.Tasks.Aoc.Status do
   end
 
   def print(status) do
-    status |> Map.delete(:descriptions) |> Jason.encode!() |> Mix.shell().info()
+    status |> Map.drop([:descriptions, :examples]) |> Jason.encode!() |> Mix.shell().info()
   end
 end

@@ -38,6 +38,7 @@ Quick guide:
 - **Grammar/parsing** → Backtracking parser returning all remainders
 - **Beam/particle splitting** → `MapSet` for unique positions, `Map` with counts for timelines/paths
 - **Day-specific gotchas** → [Day Patterns](toolbox/day_specific_patterns.md)
+- **Choosing an approach, what part 2 usually does** → [Puzzle Structure](toolbox/puzzle_structure.md)
 
 ## Quick Start
 
@@ -121,12 +122,12 @@ timeout 30 mix run -e 'YourModule.solve(input)'
 ## Part 2 Notes
 
 - **Cannot fetch Part 2 until Part 1 submitted**
-- Fetch description (part 1, plus part 2 once unlocked): `mix aoc.puzzle -y YYYY -d D` → `puzzles/YYYY_D.md`
+- Start a day (waits for the unlock, fetches puzzle, input and examples, creates the skeleton, prints the puzzle): `mix aoc.start -y YYYY -d D`
+- Fetch description again (part 1, plus part 2 once unlocked): `mix aoc.puzzle -y YYYY -d D` → `puzzles/YYYY_D.md`
 - Check progress: `mix aoc.status -y YYYY -d D` (JSON with `parts_solved`, `answers`, `logged_in`)
-- Submit (guarded): `mix aoc.submit -y YYYY -d D -p 1 ANSWER` (exit 0 correct, 1 wrong, 2 rate-limited, 3 refused)
-- New examples after part 1: `mix aoc.get -y YYYY -d D`
-- Never commit `input/`, `puzzles/` or `submissions/` (public repo; AoC asks not to republish)
-- Common patterns: larger scale, count differently, additional rules
+- Submit (guarded): `mix aoc.submit -y YYYY -d D -p 1 ANSWER` (exit 0 correct, 1 wrong, 2 rate-limited, 3 refused). A correct part 1 prints part 2 and saves its examples
+- Never commit `input/`, `puzzles/`, `submissions/` or `logs/` (public repo; AoC asks not to republish)
+- Common patterns: larger scale, count differently, additional rules. See [Puzzle Structure](toolbox/puzzle_structure.md)
 
 ## Troubleshooting
 
@@ -149,8 +150,8 @@ mix aoc -y 2024 -d 1       # Specific day
 iex -S mix                 # Interactive
 mix test                   # All tests
 mix run run_days.exs 2019 1 25  # Run year
-mix aoc.puzzle / aoc.status / aoc.submit  # Puzzle text, progress, guarded submit
-automation/run_day.sh      # Unattended daily runner (see automation/README.md)
+mix aoc.start / aoc.status / aoc.submit   # Fetch at unlock, progress, guarded submit
+automation/daily_task.md   # Unattended daily run (Claude app task, see automation/README.md)
 ```
 
 ## Resources

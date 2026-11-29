@@ -32,3 +32,6 @@ logs/
 /.fetch
 .env
 /.DS_Store
+
+# Rehearsal-mode marker (see AocRehearsal); must never be committed
+.aoc_dry_run

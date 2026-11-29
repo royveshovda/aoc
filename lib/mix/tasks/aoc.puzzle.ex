@@ -38,9 +38,8 @@ defmodule Mix.Tasks.Aoc.Puzzle do
           "WARNING: not logged in - AOC_TOKEN missing or expired; part 2 and answers are hidden"
         )
 
-    path = Path.join("puzzles", "#{year}_#{day}.md")
-    File.mkdir_p!("puzzles")
-    File.write!(path, render(status))
+    path = AocFiles.write_puzzle(status)
+    AocFiles.save_examples(status)
     Mix.shell().info("Wrote #{path}")
     Mix.Tasks.Aoc.Status.print(status)
   end
@@ -62,29 +61,5 @@ defmodule Mix.Tasks.Aoc.Puzzle do
       {:error, reason} ->
         Mix.raise("Could not fetch puzzle: #{inspect(reason)}")
     end
-  end
-
-  defp render(status) do
-    parts =
-      status.descriptions
-      |> Enum.with_index(1)
-      |> Enum.map(fn {desc, part} ->
-        answer =
-          case Enum.at(status.answers, part - 1) do
-            nil -> ""
-            a -> "\n\n> Accepted answer for part #{part}: `#{a}`"
-          end
-
-        "<!-- part #{part} -->\n" <> desc <> answer
-      end)
-
-    """
-    # Advent of Code #{status.year} day #{status.day}
-
-    Source: https://adventofcode.com/#{status.year}/day/#{status.day}
-    Parts solved: #{status.parts_solved}/2
-
-    #{Enum.join(parts, "\n\n---\n\n")}
-    """
   end
 end

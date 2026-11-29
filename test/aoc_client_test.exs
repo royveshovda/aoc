@@ -117,4 +117,52 @@ defmodule AocClientTest do
     assert {:error, {:unrecognised_response, _}} =
              AocClient.classify_submission(resp("Something new"))
   end
+
+  test "collects the code blocks of each part as examples" do
+    s = AocClient.parse_day_page(@solved_page, 2025, 1)
+    assert [[block], []] = s.examples
+    assert block =~ "1\n"
+    assert AocClient.parse_day_page(@anonymous_page, 2025, 2).examples == [[]]
+  end
+
+  test "puzzles unlock at midnight EST" do
+    assert AocClient.unlock_time(2026, 3) == ~U[2026-12-03 05:00:00Z]
+  end
+
+  describe "rehearsal mode" do
+    test "masks a solved day so that only part 1 is visible" do
+      # Year 1999 has no rehearsal log, so no part counts as accepted yet.
+      masked = @solved_page |> AocClient.parse_day_page(1999, 1) |> AocRehearsal.mask()
+      assert masked.parts_solved == 0
+      assert masked.answers == []
+      assert [p1] = masked.descriptions
+      assert p1 =~ "Day 1: Test Day"
+      assert [[_block]] = masked.examples
+      assert masked.final_answer == nil
+      assert masked.dry_run
+      refute AocFiles.render(masked) =~ "Accepted answer"
+    end
+
+    test "compares with the accepted answer instead of posting" do
+      assert {:correct, _} = AocRehearsal.compare("42", "42", 1)
+      assert {:wrong, :too_high, _} = AocRehearsal.compare("42", "50", 1)
+      assert {:wrong, :too_low, _} = AocRehearsal.compare("42", "7", 1)
+      assert {:wrong, nil, _} = AocRehearsal.compare("abc", "abd", 2)
+      assert {:error, _} = AocRehearsal.compare(nil, "1", 2)
+    end
+
+    test "is off unless the marker file exists" do
+      refute AocRehearsal.active?()
+      assert AocRehearsal.log_path(2026, 1) == "submissions/2026_1.log"
+    end
+  end
+
+  test "describes the shape of an input file" do
+    path = Path.join(System.tmp_dir!(), "aoc_shape_#{System.unique_integer([:positive])}.txt")
+    File.write!(path, "abc\ndef\n\nxy\n")
+    text = Mix.Tasks.Aoc.Start.describe_input(path)
+    File.rm!(path)
+    assert text =~ "4 lines, width 0..3, 1 blank"
+    assert text =~ "abc\ndef"
+  end
 end

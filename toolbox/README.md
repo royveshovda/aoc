@@ -3,6 +3,9 @@
 ## Overview
 This toolbox contains reusable algorithms, patterns, and code snippets extracted from Advent of Code solutions (2015-2025). Each file includes explanations, code examples, and references to specific problems where the pattern was used.
 
+**Start here:** [How Advent of Code puzzles are built](puzzle_structure.md) - sizing the
+search from the input, what part 2 usually does, and when to stop a slow run.
+
 ## Core Algorithms
 
 ### Graph & Search Algorithms

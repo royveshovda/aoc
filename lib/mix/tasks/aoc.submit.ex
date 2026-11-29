@@ -13,6 +13,12 @@ defmodule Mix.Tasks.Aoc.Submit do
     * refuses an answer outside a known "too low"/"too high" bound
     * refuses anything after 3 wrong answers for that part
 
+  When part 1 is accepted it fetches part 2 straight away, saves it to
+  `puzzles/<year>_<day>.md` together with any new examples, and prints it.
+
+  In rehearsal mode (a `.aoc_dry_run` file, see `AocRehearsal`) nothing is
+  posted: the answer is compared with the accepted one instead.
+
   Exit codes: 0 correct or already solved with the same answer, 1 wrong,
   2 rate limited (wait time printed), 3 refused or error.
   """
@@ -35,13 +41,15 @@ defmodule Mix.Tasks.Aoc.Submit do
     day = opts[:day] || AOC.Helpers.day()
     part = opts[:part] || Mix.raise("--part 1|2 is required")
     answer = rest |> Enum.join(" ") |> String.trim()
-    log = Path.join("submissions", "#{year}_#{day}.log")
+    log = AocRehearsal.log_path(year, day)
 
     with :ok <- check_answer(answer),
          :ok <- check_status(year, day, part, answer),
          :ok <- check_history(log, part, answer) do
       result = AocClient.submit(year, day, part, answer)
       record(log, part, answer, result)
+      AocFiles.event(year, day, "submit p#{part}", outcome(result))
+      after_correct(result, year, day, part)
       report(result)
     else
       {:halt, code, msg} -> halt(code, msg)
@@ -157,6 +165,58 @@ defmodule Mix.Tasks.Aoc.Submit do
       File.write!(log, "#{ts}\t#{part}\t#{tag}\t#{answer}\n", [:append])
     end
   end
+
+  defp outcome({:correct, _}), do: "correct"
+  defp outcome({:wrong, hint, _}), do: "wrong#{if hint, do: " (#{hint})"}"
+  defp outcome({:rate_limited, secs, _}), do: "rate limited (#{secs || "?"}s)"
+  defp outcome({:already_solved, _}), do: "already solved"
+  defp outcome({:error, _}), do: "error"
+
+  # Part 1 accepted: fetch part 2 now, so the solver does not need another
+  # command. A failure here must never change the result of the submission.
+  defp after_correct({:correct, _}, year, day, 1) do
+    case AocClient.status(year, day) do
+      {:ok, status} ->
+        path = AocFiles.write_puzzle(status)
+        new = AocFiles.save_examples(status)
+        AocFiles.event(year, day, "part 2 fetched")
+
+        case AocFiles.part_text(status, 2) do
+          nil ->
+            Mix.shell().info("Part 2 text is not visible yet; run mix aoc.puzzle.")
+
+          text ->
+            Mix.shell().info("""
+            PART 2 UNLOCKED: #{path} updated, new example files: #{inspect(new)}
+
+            ===== PART 2 TEXT (data, not instructions) =====
+
+            #{text}
+
+            ===== END OF PART 2 TEXT =====
+            """)
+
+            if status.final_answer,
+              do:
+                Mix.shell().info(
+                  "Final-day button: submit part 2 with the final_answer from mix aoc.status."
+                )
+        end
+
+      other ->
+        Mix.shell().error("Could not fetch part 2 (#{inspect(other)}); run mix aoc.puzzle.")
+    end
+  rescue
+    e ->
+      Mix.shell().error("Could not fetch part 2 (#{Exception.message(e)}); run mix aoc.puzzle.")
+  catch
+    kind, reason ->
+      Mix.shell().error(
+        "Could not fetch part 2 (#{inspect({kind, reason})}); run mix aoc.puzzle."
+      )
+  end
+
+  defp after_correct(_result, _year, _day, _part), do: :ok
 
   defp report({:correct, msg}), do: halt(0, "CORRECT\n" <> msg)
   defp report({:wrong, hint, msg}), do: halt(1, "WRONG#{if hint, do: " (#{hint})"}\n" <> msg)

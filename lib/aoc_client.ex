@@ -24,16 +24,29 @@ defmodule AocClient do
           parts_solved: 0..2,
           answers: [String.t()],
           final_answer: String.t() | nil,
-          descriptions: [String.t()]
+          descriptions: [String.t()],
+          examples: [[String.t()]]
         }
 
   # ---------------------------------------------------------------------------
   # Public API
   # ---------------------------------------------------------------------------
 
-  @doc "Fetch the day page and summarise it. Returns `{:ok, status}` or `{:error, reason}`."
+  @doc """
+  Fetch the day page and summarise it. Returns `{:ok, status}` or `{:error, reason}`.
+
+  In rehearsal mode (see `AocRehearsal`) the result is masked so that an
+  already-solved day looks unsolved.
+  """
   @spec status(pos_integer(), pos_integer()) :: {:ok, status} | {:error, term()}
   def status(year, day) do
+    with {:ok, status} <- real_status(year, day) do
+      {:ok, if(AocRehearsal.active?(), do: AocRehearsal.mask(status), else: status)}
+    end
+  end
+
+  @doc "Like `status/2`, but never masked. Only `AocRehearsal` should need this."
+  def real_status(year, day) do
     case get("/#{year}/day/#{day}") do
       {:ok, 200, html} -> {:ok, parse_day_page(html, year, day)}
       {:ok, 404, _} -> {:ok, unavailable(year, day)}
@@ -54,6 +67,12 @@ defmodule AocClient do
     * `{:error, reason}`
   """
   def submit(year, day, part, answer) when part in [1, 2] do
+    if AocRehearsal.active?(),
+      do: AocRehearsal.submit(year, day, part, answer),
+      else: post_answer(year, day, part, answer)
+  end
+
+  defp post_answer(year, day, part, answer) do
     body = URI.encode_query(%{"level" => Integer.to_string(part), "answer" => to_string(answer)})
 
     case post("/#{year}/day/#{day}/answer", body) do
@@ -62,6 +81,18 @@ defmodule AocClient do
       {:error, reason} -> {:error, reason}
     end
   end
+
+  @doc "Fetch the personal puzzle input. Returns `{:ok, text}` or `{:error, reason}`."
+  def input(year, day) do
+    case get("/#{year}/day/#{day}/input") do
+      {:ok, 200, body} -> {:ok, body}
+      {:ok, code, body} -> {:error, {:http, code, String.slice(body, 0, 200)}}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  @doc "The moment a puzzle unlocks: midnight EST (UTC-5), which is 05:00 UTC."
+  def unlock_time(year, day), do: DateTime.new!(Date.new!(year, 12, day), ~T[05:00:00], "Etc/UTC")
 
   @doc false
   def classify_submission(html) do
@@ -96,7 +127,15 @@ defmodule AocClient do
   def parse_day_page(html, year, day) do
     {:ok, doc} = Floki.parse_document(html)
 
-    descriptions = doc |> Floki.find("article.day-desc") |> Enum.map(&to_markdown/1)
+    articles = Floki.find(doc, "article.day-desc")
+    descriptions = Enum.map(articles, &to_markdown/1)
+
+    # Code blocks per part, in page order. Flattened, they number the example
+    # files the same way `mix aoc.get` does (`input/<year>_<day>_example_<n>.txt`).
+    examples =
+      Enum.map(articles, fn article ->
+        article |> Floki.find("pre code") |> Enum.map(&Floki.text/1)
+      end)
 
     answers =
       doc
@@ -118,7 +157,8 @@ defmodule AocClient do
       parts_solved: parts_solved,
       answers: answers,
       final_answer: final_answer(doc),
-      descriptions: descriptions
+      descriptions: descriptions,
+      examples: examples
     }
   end
 
@@ -200,7 +240,8 @@ defmodule AocClient do
       parts_solved: 0,
       answers: [],
       final_answer: nil,
-      descriptions: []
+      descriptions: [],
+      examples: []
     }
 
   defp article_texts(html) do
