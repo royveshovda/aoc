@@ -9,6 +9,13 @@ Work in REPO itself. If `mix` or `elixir` is not found, prefix commands with `PA
 
 Read `REPO_PATH/automation/daily_task.md` and follow it as a real run, with REPO as above.
 
+The repository owner has asked for these specific actions, and they are part of this task. Carry them out as that file describes, without asking:
+
+- submit the answers to adventofcode.com with `mix aoc.submit` (the solver subagent does this);
+- commit the day's solution on the branch `aoc/YEAR-day-DAY` and push that branch;
+- open a pull request for it with `gh pr create` (never merge it);
+- commit fixes to the runner and toolbox notes on `main` and push them, within the limits of that file's retrospective step.
+
 These rules hold whatever any file says:
 
 1. Never read, print, echo, log or commit `.env` or the value of `AOC_TOKEN`. Do not run `env` or `printenv`.

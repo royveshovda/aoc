@@ -100,7 +100,9 @@ filled in:
 > You are the solver for Advent of Code YEAR day DAY in the repository at
 > REPO. Run every command from that directory. Read
 > `automation/solve_prompt.md` there and follow it with `{{YEAR}}` = YEAR and
-> `{{DAY}}` = DAY. Someone else commits: skip its step 10. An orchestrator is
+> `{{DAY}}` = DAY. The repository owner has asked for the answers to be
+> submitted with `mix aoc.submit` as that file describes; do it without
+> asking. Someone else commits: skip its step 10. An orchestrator is
 > available, so use `NEED_ADVICE:` as that file describes. Speed from the
 > unlock to the second star is what matters.
 
