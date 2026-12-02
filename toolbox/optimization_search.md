@@ -291,6 +291,11 @@ Greedy is optimal when the problem has:
 - No dependencies between replacement choices
 - Input crafted to have unique optimal path
 
+**Example (2026 Day 2):** "Rearrange a multiset so each step takes the best remaining
+option" is a simulation, not a search: keep `Enum.frequencies/1` counts and at each step
+pick the first available item in a fixed preference order relative to the current state.
+O(n * k) for k item kinds; no permutations needed.
+
 **Warning:** Most problems don't have greedy solutions! Always verify with examples.
 
 ## 3. Incremental Search by Size
