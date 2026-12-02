@@ -2,6 +2,10 @@
 
 Quick reference for patterns learned from specific AoC days. Organized by year.
 
+## 2026
+
+- **Cyclic forward distance (Day 2)**: Next occurrence of colour `t` from `c` on a repeating cycle of length 6 is `Integer.mod(t - c - 1, 6) + 1` (same colour = 6, not 0). Part 2: greedy rearrangement with a frequency map, preference order `c, c-1, ..., c+1` ([greedy](optimization_search.md#2-greedy-algorithms))
+
 ## 2025
 
 - **Columnar parsing (Day 6)**: Problems arranged vertically, separated by space columns. Transpose rows→columns, group by all-space separators. Part 2 twist: each column = digit, read numbers top-to-bottom, problems read right-to-left
