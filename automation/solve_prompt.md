@@ -55,7 +55,11 @@ that are not on this machine, and tells you nothing about today's puzzle.
 3. Implement `p1` in `lib/{{YEAR}}/{{DAY}}.ex`. Keep parsing separate from
    the logic. Add the worked example as a doctest with its expected value:
    `iex> p1(example_string(0))`, using the example file under `input/` that
-   holds the worked example (check which `_example_N.txt` it is).
+   holds the worked example (check which `_example_N.txt` it is). The saved
+   files are the page's code blocks; on some days those are only
+   illustrations and the examples are short inline values in the prose
+   (2026 day 2). Then write them straight into the doctest,
+   `iex> p1("...")`, and do not spend time on the example files.
 4. Check the example and compute the real answer in one command:
    ```bash
    mix test test/{{YEAR}}/{{DAY}}_test.exs && timeout 60 mix run -e 'IO.puts(Y{{YEAR}}.D{{DAY}}.p1(File.read!("input/{{YEAR}}_{{DAY}}.txt")))'
