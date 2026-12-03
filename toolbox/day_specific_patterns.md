@@ -5,6 +5,7 @@ Quick reference for patterns learned from specific AoC days. Organized by year.
 ## 2026
 
 - **Cyclic forward distance (Day 2)**: Next occurrence of colour `t` from `c` on a repeating cycle of length 6 is `Integer.mod(t - c - 1, 6) + 1` (same colour = 6, not 0). Part 2: greedy rearrangement with a frequency map, preference order `c, c-1, ..., c+1` ([greedy](optimization_search.md#2-greedy-algorithms))
+- **Squares among points (Day 3)**: Part 1 axis-aligned squares: pairs in a row plus a lookup `d` rows down. Part 2 any rotation: every pair as an edge, rotate the vector 90 degrees both ways, `MapSet` lookups, divide by 4 ([grid operations](grid_operations.md#counting-squares-among-points-2026-day-3))
 
 ## 2025
 

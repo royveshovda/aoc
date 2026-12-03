@@ -740,6 +740,24 @@ Sum = SAT[x2,y2] - SAT[x2,y1-1] - SAT[x1-1,y2] + SAT[x1-1,y1-1]
 
 **Alternative Names**: Integral Image (computer vision), Prefix Sum 2D
 
+## Counting Squares Among Points (2026 Day 3)
+
+Count squares whose four corners are all points of a set (trees on a map).
+
+- **Axis-aligned**: group points by row; for each pair `x1 < x2` in a row with
+  `d = x2 - x1`, check `{x1, y + d}` and `{x2, y + d}`. Each square found once.
+- **Any rotation**: treat every unordered pair `a, b` as an edge, `v = b - a`,
+  `r = {-vy, vx}`; check `a + r, b + r` and `a - r, b - r` in a `MapSet`. Each
+  square has four edges, so divide the count by 4. O(n^2) pairs: 1300 points is
+  ~0.9M pairs, well under a second.
+
+```elixir
+rx = -(by - ay); ry = bx - ax
+side1 = MapSet.member?(s, {ax + rx, ay + ry}) and MapSet.member?(s, {bx + rx, by + ry})
+side2 = MapSet.member?(s, {ax - rx, ay - ry}) and MapSet.member?(s, {bx - rx, by - ry})
+# total / 4
+```
+
 ## Common Grid Algorithms
 - **Flood Fill**: DFS/BFS to find connected regions
 - **Pathfinding**: BFS for shortest path, Dijkstra/A* for weighted
