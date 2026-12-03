@@ -124,7 +124,8 @@ in the final message.
 ### 6. Advise while it works
 
 You are the advisor. While the solver runs, run no `mix` command yourself,
-from starting the solver until its turn has ended: two mix commands at the
+from starting the solver until its turn has ended (also while a solver you
+continued with SendMessage is working): two mix commands at the
 same time can stall each other for minutes (2026 day 2), and the solver's
 commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
 `grep`, `sort | uniq -c`) instead.

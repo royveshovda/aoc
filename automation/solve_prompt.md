@@ -47,8 +47,8 @@ that are not on this machine, and tells you nothing about today's puzzle.
    ```
    Then run `mix aoc.start -y {{YEAR}} -d {{DAY}}` with a Bash timeout of
    600000 ms. If it is moved to the background anyway, wait on its output
-   file at once (`until grep -q parts_solved <file>; do sleep 1; done`) and
-   read it. It sleeps until the unlock, fetches the puzzle, the input and
+   file at once and read it:
+   `until grep -qE 'parts_solved|NO_PUZZLE|NOT_LOGGED_IN|TOO_EARLY|Could not|\*\* \(' <file>; do sleep 1; done`. It sleeps until the unlock, fetches the puzzle, the input and
    the examples, creates the skeleton and test, and prints the puzzle text and
    the shape of the input. The last line is the JSON status.
    - `NO_PUZZLE` or `NOT_LOGGED_IN`: stop and report exactly that.

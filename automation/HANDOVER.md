@@ -65,11 +65,13 @@ the schedule now lives in the app as scheduled tasks. `run_day.sh`,
   hand: `iex -S mix`, then submit with `mix aoc.submit` so the guard log
   stays complete.
 - Timeline of a day: `mix aoc.timeline -y 2026 -d N`.
-- Cookie expired: the run stops and says so. Update `.env`; the next
-  scheduled run picks up the day again.
+- Cookie expired: the run stops and says so. Update `.env`, then **Run now**
+  the same day (the next scheduled run is already the next day's puzzle).
 - Re-run a day by hand: **Run now** on `aoc-daily-solve` in the app. It always
   works on the current AoC day. There are no scheduled retries, so a run that
-  fails in the morning waits for this.
+  fails in the morning waits for this. If the earlier run crashed, a Run now
+  within 175 minutes of its start replies "Another run is active" until
+  `logs/run.lock` is removed (`rmdir logs/run.lock`).
 - The Claude app must stay open, and the Mac awake.
 - The event ends in mid-December (2025 had 12 puzzles). On the remaining days
   up to the 25th the run finds no puzzle and stops; disable the task after
