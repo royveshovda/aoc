@@ -21,5 +21,5 @@ For detailed conventions and workflows, start with:
   - `iex -S mix` then call `Y2024.D1.p1(input)`.
 
 ## Environment gotcha
-- `config/config.exs` loads `AOC_TOKEN` from a local `.env` file and raises if missing.
+- `config/config.exs` loads `AOC_TOKEN` from a local `.env` file and warns if it is missing (fetching inputs then fails).
   - Expect `AOC_TOKEN` to live only in `.env` (not exported globally in your shell).
