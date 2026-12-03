@@ -1,11 +1,15 @@
 defmodule Mix.Tasks.Aoc.Timeline do
   @moduledoc """
-  Print the event log of a day with times relative to the fetch.
+  Print the event log of a day with times relative to the unlock.
 
       mix aoc.timeline -y 2026 -d 3
 
   The events come from `mix aoc.start` and `mix aoc.submit`
   (`logs/<year>_<day>_events.log`). Use it for the timeline in the daily report.
+
+  Times count from the unlock (00:00 EST), which is what "time to the star"
+  means on AoC. When the last fetch was more than a day after the unlock (a
+  rehearsal of an old day, or a late re-run), they count from that fetch.
   """
   @shortdoc "Show when the puzzle was fetched and each answer submitted"
   use Mix.Task
@@ -37,8 +41,23 @@ defmodule Mix.Tasks.Aoc.Timeline do
         end
       end)
 
-    # Times count from the last fetch, so a re-run shows its own timeline.
-    zero =
+    {zero, label} = zero(events, AocClient.unlock_time(year, day))
+    Mix.shell().info("Times are mm:ss from the #{label}.")
+
+    for {at, name, detail} <- events do
+      Mix.shell().info(
+        String.trim_trailing("#{offset(DateTime.diff(at, zero))}  #{name}  #{detail}")
+      )
+    end
+  end
+
+  @doc """
+  The reference point of the timeline: `{datetime, label}`. The unlock, unless
+  the last fetch came more than a day after it; then that fetch (or the first
+  event, if nothing was fetched).
+  """
+  def zero(events, unlock) do
+    fetch =
       events
       |> Enum.filter(&(elem(&1, 1) == "fetched"))
       |> List.last()
@@ -47,13 +66,9 @@ defmodule Mix.Tasks.Aoc.Timeline do
         {at, _, _} -> at
       end
 
-    Mix.shell().info("Times are mm:ss from the fetch of the puzzle.")
-
-    for {at, name, detail} <- events do
-      Mix.shell().info(
-        String.trim_trailing("#{offset(DateTime.diff(at, zero))}  #{name}  #{detail}")
-      )
-    end
+    if DateTime.diff(fetch, unlock) < 86_400,
+      do: {unlock, "unlock"},
+      else: {fetch, "fetch of the puzzle"}
   end
 
   defp offset(seconds) do

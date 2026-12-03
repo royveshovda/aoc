@@ -165,4 +165,14 @@ defmodule AocClientTest do
     assert text =~ "4 lines, width 0..3, 1 blank"
     assert text =~ "abc\ndef"
   end
+
+  test "timeline counts from the unlock, or from the fetch on an old day" do
+    unlock = AocClient.unlock_time(2026, 3)
+    at = fn s -> DateTime.add(unlock, s) end
+    events = [{at.(-150), "waiting", ""}, {at.(2), "fetched", ""}, {at.(27), "submit p1", ""}]
+    assert Mix.Tasks.Aoc.Timeline.zero(events, unlock) == {unlock, "unlock"}
+
+    late = [{at.(3 * 86_400), "fetched", ""}, {at.(3 * 86_400 + 30), "submit p1", ""}]
+    assert Mix.Tasks.Aoc.Timeline.zero(late, unlock) == {at.(3 * 86_400), "fetch of the puzzle"}
+  end
 end
