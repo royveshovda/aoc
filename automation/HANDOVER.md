@@ -1,6 +1,6 @@
 # Handover: the always-on Mac for AoC 2026
 
-Updated 2026-11-29 on the always-on Mac. The general runbook is
+Updated 2026-12-03, after the first three days of the event. The general runbook is
 [README.md](README.md); this file records what is set up here, what has been
 verified, and what is still open.
 
@@ -27,22 +27,27 @@ the schedule now lives in the app as scheduled tasks. `run_day.sh`,
 - The 2025 inputs were fetched for the preflight tests (`input/` is
   gitignored, so a new machine starts without them).
 - Two scheduled tasks in the Claude app, both in Auto mode:
-  `aoc-daily-solve` (starts 05:56, retries 08:56 and 17:56, December 1 to 25)
+  `aoc-daily-solve` (starts 05:56, December 1 to 25; the 08:56 and 17:56
+  retries were dropped on 2026-12-03, since every one found the day done)
   and `aoc-rehearsal-2024-7` (manual).
 - Rehearsals in a throwaway worktree, with nothing posted, committed or
   pushed. See `logs/dryrun/` for their reports.
+- The real run, December 1 to 3: both stars every day with no wrong
+  submissions, the second star 36 to 61 s after the unlock. Live submit
+  responses and the unlock of part 2 work. Unattended `git commit`,
+  `git push`, `gh pr create` and the pushes of runner fixes to `main` work.
 
-## Not verified yet
+## Still open
 
-- A real submission. No POST to adventofcode.com has been made by this code,
-  so the wording of the live responses and the unlock of part 2 after a real
-  correct answer are tested only against fixtures and in rehearsal mode.
-  December 1 is the first real test.
-- `git commit`, `git push` and `gh pr create` from an unattended run. `gh` is
-  signed in on this Mac and can see the repository.
 - Whether the app sends a notification when a run finishes.
 - How many puzzles 2026 has. 2025 had 12. The schedule covers December 1 to
   25 and stops early on a day without a puzzle.
+- How the solver and the advice file do on a hard day: on days 1 to 3 the
+  solver never needed the advice.
+- A `mix phx.server` from another project has run on this Mac since
+  2026-11-27. It is probably not why mix commands stalled on day 2 (two mix
+  commands overlapping is the likelier cause, now avoided), but stopping it
+  during the event removes the doubt.
 
 ## During the event
 
@@ -63,7 +68,8 @@ the schedule now lives in the app as scheduled tasks. `run_day.sh`,
 - Cookie expired: the run stops and says so. Update `.env`; the next
   scheduled run picks up the day again.
 - Re-run a day by hand: **Run now** on `aoc-daily-solve` in the app. It always
-  works on the current AoC day.
+  works on the current AoC day. There are no scheduled retries, so a run that
+  fails in the morning waits for this.
 - The Claude app must stay open, and the Mac awake.
 - The event ends in mid-December (2025 had 12 puzzles). On the remaining days
   up to the 25th the run finds no puzzle and stops; disable the task after

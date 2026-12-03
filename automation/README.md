@@ -5,7 +5,7 @@ both parts with Claude, submits the answers, opens a pull request with the
 solution, and reports in the run's chat.
 
 ```
-Claude app scheduled task "aoc-daily-solve"      starts 05:56, retries 08:56 and 17:56 (Europe/Oslo)
+Claude app scheduled task "aoc-daily-solve"      starts 05:56 (Europe/Oslo), once a day
   └─ orchestrator session (Fable), follows automation/daily_task.md
        ├─ lock, git pull, mix deps.get, compile dev and test
        ├─ starts the solver subagent (Opus, high effort), follows automation/solve_prompt.md
@@ -19,7 +19,8 @@ Claude app scheduled task "aoc-daily-solve"      starts 05:56, retries 08:56 and
 ```
 
 All state comes from the AoC day page (`mix aoc.status`), so a re-run picks up
-where the last one stopped. The 08:56 and 17:56 runs are retries.
+where the last one stopped. There are no scheduled retries: to re-run a day,
+use **Run now** on the task in the app.
 
 ## Tools
 
@@ -29,7 +30,7 @@ where the last one stopped. The 08:56 and 17:56 runs are retries.
 | `mix aoc.status -y Y -d D` | One-line JSON: `available`, `logged_in`, `parts_solved`, `answers`, `final_answer` |
 | `mix aoc.puzzle -y Y -d D [--wait MIN]` | Saves part 1 (and part 2 once unlocked) as Markdown in `puzzles/`, plus the example files |
 | `mix aoc.submit -y Y -d D -p P ANSWER` | Guarded submit. Exit codes: 0 correct, 1 wrong, 2 rate-limited, 3 refused. A correct part 1 also fetches and prints part 2 |
-| `mix aoc.timeline -y Y -d D` | Fetch and submission times of a day, relative to the fetch (from `logs/Y_D_events.log`) |
+| `mix aoc.timeline -y Y -d D` | Fetch and submission times of a day, relative to the unlock (from `logs/Y_D_events.log`) |
 | `mix aoc -y Y -d D` / `mix aoc.get` | (library) Skeleton, test, input and examples. The automation uses `mix aoc.start` instead |
 
 `mix aoc.submit` refuses blank answers, answers already rejected, answers
@@ -44,7 +45,7 @@ under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
 
 | Task | Schedule | What it does |
 |---|---|---|
-| `aoc-daily-solve` | cron `43 5,8,17 1-25 12 *` | The daily run. The app adds a fixed delay of about 13 minutes to this task, so it starts at 05:56, 08:56 and 17:56 |
+| `aoc-daily-solve` | cron `43 5 1-25 12 *` | The daily run. The app adds a fixed delay of about 13 minutes to this task, so it starts at 05:56 |
 | `aoc-rehearsal-2024-7` | manual | A rehearsal on a solved day (edit YEAR and DAY in its prompt) |
 
 - **Model:** the `model:` line in each task file selects the orchestrator
