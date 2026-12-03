@@ -123,13 +123,18 @@ in the final message.
 
 ### 6. Advise while it works
 
-You are the advisor. While the solver runs:
+You are the advisor. While the solver runs, run no `mix` command yourself,
+from starting the solver until its turn has ended: two mix commands at the
+same time can stall each other for minutes (2026 day 2), and the solver's
+commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
+`grep`, `sort | uniq -c`) instead.
+
 
 1. Wait for the puzzle file, for example with
    `until [ -s puzzles/YEAR_DAY.md ]; do sleep 2; done` (Bash timeout
    600000 ms; run it in the background if a plain wait is not allowed).
-2. Read `puzzles/YEAR_DAY.md` and look at the input (size, line shapes, value
-   ranges; a quick `mix run -e` one-liner is fine). Think about it the way
+2. Read `puzzles/YEAR_DAY.md` and look at `input/YEAR_DAY.txt` with shell
+   tools (size, line shapes, value ranges; no `mix`). Think about it the way
    `toolbox/puzzle_structure.md` describes.
 3. Write `logs/YEAR_DAY_advice.md` in two passes, because an easy part 1 is
    submitted within half a minute:
@@ -172,7 +177,8 @@ Stop all solving 150 minutes after you started, whatever the state.
 
 ### 7. Finish the day: pull request
 
-1. `mix aoc.status -y YEAR -d DAY` for the final star count.
+1. Only once the solver's turn has ended (see step 6):
+   `mix aoc.status -y YEAR -d DAY` for the final star count.
 2. `mix test test/YEAR/DAY_test.exs` must pass (only this file). Fix the
    test file if needed.
 3. Check the report `logs/reports/YEAR_DAY.md`: it exists and follows the
