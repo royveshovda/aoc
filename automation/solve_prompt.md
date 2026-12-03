@@ -39,8 +39,16 @@ before and after submitting. Never run a bare `mix test`, a whole year, or
 another day's tests: the full suite is more than 260 files, needs inputs
 that are not on this machine, and tells you nothing about today's puzzle.
 
-1. Run `mix aoc.start -y {{YEAR}} -d {{DAY}}` with a Bash timeout of
-   600000 ms. It sleeps until the unlock, fetches the puzzle, the input and
+1. If the unlock is more than two minutes away, first wait in the shell
+   until two minutes before it (a long-running command can be moved to the
+   background, and then its output arrives late; 2026 day 2):
+   ```bash
+   t=$(date -j -u -f "%Y-%m-%d %H:%M:%S" "{{YEAR}}-12-{{DAY}} 04:58:00" +%s); until [ "$(date +%s)" -ge "$t" ]; do sleep 1; done
+   ```
+   Then run `mix aoc.start -y {{YEAR}} -d {{DAY}}` with a Bash timeout of
+   600000 ms. If it is moved to the background anyway, wait on its output
+   file at once (`until grep -q parts_solved <file>; do sleep 1; done`) and
+   read it. It sleeps until the unlock, fetches the puzzle, the input and
    the examples, creates the skeleton and test, and prints the puzzle text and
    the shape of the input. The last line is the JSON status.
    - `NO_PUZZLE` or `NOT_LOGGED_IN`: stop and report exactly that.
