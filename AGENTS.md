@@ -50,8 +50,8 @@ mix aoc -y 2024 -d 1
 
 # Test in IEx
 iex -S mix
-p1e(2024, 1)  # Part 1 with example
-p1i(2024, 1)  # Part 1 with input
+p1e(year: 2024, day: 1)  # Part 1 with example
+p1i(year: 2024, day: 1)  # Part 1 with input
 
 # Run tests
 mix test test/2024/1_test.exs
@@ -62,7 +62,7 @@ mix run -e 'input = File.read!("input/2024_1.txt"); IO.puts(Y2024.D1.p1(input))'
 
 ## Module Naming
 
-`aoc YYYY, DD` creates module `YYYYY.DDD`:
+`aoc YYYY, DD` creates module `Y<year>.D<day>`:
 - `aoc 2025, 1` → `Y2025.D1`
 - Use `Y2025.D1.p1(input)`, NOT `AOC.Y2025.D1.p1(input)`
 
@@ -110,7 +110,7 @@ Enum.chunk_every(list, n)
 - Solutions should complete in < 15 seconds
 - Use `Heap` for priority queues, `:queue` for BFS
 - Maps with `{x,y}` keys for grids
-- **Avoid `list ++ list`** - use ETS for O(1) access
+- **Avoid `list ++ list` in loops** - prepend and reverse, or use a map, `:array` or ETS for indexed access
 - **Cycle detection** for huge iterations
 - **Memoize** expensive recursive computations
 
