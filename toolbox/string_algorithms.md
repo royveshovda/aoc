@@ -329,6 +329,34 @@ defp divisors(n) do
 end
 ```
 
+### Smallest period with wildcards (2026 Day 4)
+
+A string is produced by repeating a pattern of length `p` (truncated at the
+end, so `p` need not divide `n`) when, for every residue class `i rem p`, all
+known characters agree. With wildcards (`?`) you cannot use KMP/prefix
+functions (matching is not transitive), so try `p = 1..n` and scan once,
+storing the first known character per class and stopping at the first
+conflict. Wrong periods usually fail within a few characters, so this is
+fast in practice (20k chars, answer ~1800: under a second).
+
+```elixir
+defp check(_s, n, _p, i, _acc) when i >= n, do: true
+defp check(s, n, p, i, acc) do
+  c = :binary.at(s, i)
+  if c == ?? do
+    check(s, n, p, i + 1, acc)
+  else
+    k = rem(i, p)
+    case acc do
+      %{^k => ^c} -> check(s, n, p, i + 1, acc)
+      %{^k => _} -> false
+      _ -> check(s, n, p, i + 1, Map.put(acc, k, c))
+    end
+  end
+end
+# Enum.find(1..n, &check(s, n, &1, 0, %{}))
+```
+
 ## 6. String Validation Rules
 
 **Problem:** Check if strings satisfy complex conditions.
