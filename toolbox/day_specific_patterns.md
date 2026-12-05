@@ -7,6 +7,7 @@ Quick reference for patterns learned from specific AoC days. Organized by year.
 - **Cyclic forward distance (Day 2)**: Next occurrence of colour `t` from `c` on a repeating cycle of length 6 is `Integer.mod(t - c - 1, 6) + 1` (same colour = 6, not 0). Part 2: greedy rearrangement with a frequency map, preference order `c, c-1, ..., c+1` ([greedy](optimization_search.md#2-greedy-algorithms))
 - **Squares among points (Day 3)**: Part 1 axis-aligned squares: pairs in a row plus a lookup `d` rows down. Part 2 any rotation: every pair as an edge, rotate the vector 90 degrees both ways, `MapSet` lookups, divide by 4 ([grid operations](grid_operations.md#counting-squares-among-points-2026-day-3))
 - **Smallest period with wildcards (Day 4)**: Shortest repeating pattern (truncated, so period need not divide length) where `?` matches anything: try `p = 1..n`, per residue class all known chars must agree, stop at first conflict. Part 2 joins all lines into one 20k string; same brute force is under a second ([string algorithms](string_algorithms.md#smallest-period-with-wildcards-2026-day-4))
+- **Calculator buttons reachability (Day 5)**: Buttons that append digits, multiply, divide, replace digits, convert to octal, backspace. Keep the value as an integer, do digit ops through `Integer.to_string` (octal: `Integer.to_string(v, 8) |> String.to_integer()`). Part 1: 3 BFS layers. Part 2: a 4-digit cap ("press does nothing") bounds the state space to 10^4, so BFS to closure, skipping results above 9999 ([BFS](bfs.md))
 
 ## 2025
 
