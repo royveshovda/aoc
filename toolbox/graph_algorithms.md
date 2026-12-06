@@ -397,6 +397,19 @@ defmodule UnionFind do
 end
 ```
 
+## Recovering Grid Coordinates from an Adjacency List (2026 Day 6)
+
+The input is a shuffled square `n x n` grid graph (each light lists some neighbours;
+make the graph undirected). Two BFS runs give every node its coordinates:
+
+1. Corner `c1` = any node of degree 2. BFS from it: `d1 = x + y`, max distance `2(n-1)`.
+2. Corner `c2` = a degree-2 node with `d1 == n-1`. BFS: `d2 = (n-1-x) + y`.
+3. `y = (d1 + d2 - (n-1)) / 2`, `x = d1 - y`.
+
+The centre is `{(n-1)/2, (n-1)/2}`. To orient the grid to given positions of a few
+IDs, try the 8 symmetries (`{±x,±y}`, `{±y,±x}`), translate so the first anchor
+fits, keep the one where all anchors fit.
+
 ## Key Points
 - **Adjacency List**: Most flexible representation
 - **MapSet for Neighbors**: Fast membership testing
