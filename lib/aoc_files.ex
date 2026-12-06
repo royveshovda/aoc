@@ -16,6 +16,24 @@ defmodule AocFiles do
   def puzzle_path(year, day), do: Path.join("puzzles", "#{year}_#{day}.md")
 
   @doc """
+  One line per saved example file of a day, in order: its number for
+  `example_string/1`, its line count and its first line (cut at 60
+  characters), so the solver can pick the worked example without opening
+  the files.
+  """
+  def example_index(year, day) do
+    0
+    |> Stream.iterate(&(&1 + 1))
+    |> Stream.map(&{&1, AOC.Helpers.example_path(year, day, &1)})
+    |> Stream.take_while(fn {_, path} -> File.exists?(path) end)
+    |> Enum.map(fn {n, path} ->
+      lines = path |> File.read!() |> String.split("\n", trim: true)
+      first = lines |> List.first("") |> String.slice(0, 60)
+      "  example_string(#{n}): #{length(lines)} line(s), first: #{inspect(first)}"
+    end)
+  end
+
+  @doc """
   Save every visible code block as `input/<year>_<day>_example_<n>.txt`, with
   the numbering `mix aoc.get` uses. Existing files are kept. Returns the paths
   that were created.

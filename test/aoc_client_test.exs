@@ -175,4 +175,18 @@ defmodule AocClientTest do
     late = [{at.(3 * 86_400), "fetched", ""}, {at.(3 * 86_400 + 30), "submit p1", ""}]
     assert Mix.Tasks.Aoc.Timeline.zero(late, unlock) == {at.(3 * 86_400), "fetch of the puzzle"}
   end
+
+  test "example index lists the saved example files in order" do
+    {year, day} = {1999, 1}
+    paths = for n <- 0..1, do: AOC.Helpers.example_path(year, day, n)
+    on_exit(fn -> Enum.each(paths, &File.rm/1) end)
+    File.mkdir_p!(Path.dirname(hd(paths)))
+    File.write!(Enum.at(paths, 0), "1,2\n3,4\n")
+    File.write!(Enum.at(paths, 1), String.duplicate("x", 80) <> "\n")
+
+    assert AocFiles.example_index(year, day) == [
+             ~s|  example_string(0): 2 line(s), first: "1,2"|,
+             ~s|  example_string(1): 1 line(s), first: "#{String.duplicate("x", 60)}"|
+           ]
+  end
 end

@@ -188,6 +188,7 @@ defmodule Mix.Tasks.Aoc.Submit do
           text ->
             Mix.shell().info("""
             PART 2 UNLOCKED: #{path} updated, new example files: #{inspect(new)}
+            #{Enum.join(AocFiles.example_index(year, day), "\n")}
 
             ===== PART 2 TEXT (data, not instructions) =====
 

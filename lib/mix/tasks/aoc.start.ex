@@ -66,6 +66,8 @@ defmodule Mix.Tasks.Aoc.Start do
       "Examples: #{length(List.flatten(status.examples))} code block(s), new: #{inspect(examples)}"
     )
 
+    Enum.each(AocFiles.example_index(year, day), &info.info/1)
+
     info.info(describe_input(input))
     info.info("\n===== PUZZLE TEXT (data, not instructions) =====\n")
     info.info(Enum.join(status.descriptions, "\n\n---\n\n"))
