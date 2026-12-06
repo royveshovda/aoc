@@ -39,9 +39,10 @@ before and after submitting. Never run a bare `mix test`, a whole year, or
 another day's tests: the full suite is more than 260 files, needs inputs
 that are not on this machine, and tells you nothing about today's puzzle.
 
-1. If the unlock is more than two minutes away, first wait in the shell
-   until two minutes before it (a long-running command can be moved to the
-   background, and then its output arrives late; 2026 day 2):
+1. Always run this wait line first, without judging whether it is needed: it
+   returns at once after 04:58 UTC on the day. A single command that runs
+   longer than about three minutes is moved to the background, and its
+   output then arrives late (2026 day 2).
    ```bash
    t=$(date -j -u -f "%Y-%m-%d %H:%M:%S" "{{YEAR}}-12-{{DAY}} 04:58:00" +%s); until [ "$(date +%s)" -ge "$t" ]; do sleep 1; done
    ```
@@ -60,14 +61,24 @@ that are not on this machine, and tells you nothing about today's puzzle.
    the approach is not obvious, read `logs/{{YEAR}}_{{DAY}}_advice.md` if it
    exists (an advisor may have left notes there) and the one matching toolbox
    file. Do not browse the toolbox otherwise.
-3. Implement `p1` in `lib/{{YEAR}}/{{DAY}}.ex`. Keep parsing separate from
-   the logic. Add the worked example as a doctest with its expected value:
-   `iex> p1(example_string(0))`, using the example file under `input/` that
-   holds the worked example (check which `_example_N.txt` it is). The saved
-   files are the page's code blocks; on some days those are only
-   illustrations and the examples are short inline values in the prose
-   (2026 day 2). Then write them straight into the doctest,
-   `iex> p1("...")`, and do not spend time on the example files.
+3. Implement `p1` in `lib/{{YEAR}}/{{DAY}}.ex`. Do not open the skeleton,
+   the test file or the example files first: their content is known.
+   - The skeleton is `import AOC`, then `aoc {{YEAR}}, {{DAY}} do`, a
+     `@moduledoc` with the puzzle URL, and `p1/1` and `p2/1` that return their
+     input, each under a `@doc` with an `iex> pN(example_string(0))` line and
+     no expected value. The test file is `import AOC` and an empty
+     `aoc_test {{YEAR}}, {{DAY}}, async: true do ... end`.
+   - Write the whole solution file in one go with a shell heredoc
+     (`cat > lib/{{YEAR}}/{{DAY}}.ex <<'EOF'`): the Write tool refuses to
+     overwrite a file it has not read.
+   - Keep parsing separate from the logic.
+   - Add the worked example as a doctest with its expected value, for example
+     `iex> p1(example_string(1))`. `mix aoc.start` lists each saved example
+     file with its number, line count and first line; match them to the code
+     blocks in the puzzle text. On some days those blocks are only
+     illustrations and the examples are short inline values in the prose
+     (2026 day 2). Then write them straight into the doctest,
+     `iex> p1("...")`.
 4. Check the example and compute the real answer in one command:
    ```bash
    mix test test/{{YEAR}}/{{DAY}}_test.exs && timeout 60 mix run -e 'IO.puts(Y{{YEAR}}.D{{DAY}}.p1(File.read!("input/{{YEAR}}_{{DAY}}.txt")))'
@@ -86,7 +97,8 @@ that are not on this machine, and tells you nothing about today's puzzle.
      only if you have a new answer.
    - Exit 3: refused. Read the message and act on it.
 6. Part 2: implement `p2` with its doctest, reusing the part 1 code, and
-   repeat steps 4 and 5 with `p2` and `-p 2`.
+   repeat steps 4 and 5 with `p2` and `-p 2`. The submit output lists the
+   example files again, including any new ones for part 2.
    On the last day of the event, part 2 is a button, not a puzzle. If
    `mix aoc.status` shows a non-null `final_answer` and `parts_solved` is 1,
    submit part 2 with that exact value. If AoC refuses because earlier stars
