@@ -6,6 +6,7 @@ Many AoC problems have mathematical solutions that are more efficient than simul
 ## Used In
 - 2025 Day 5 (Interval merging for counting fresh ingredient IDs)
 - 2024 Day 13 (Cramer's rule for linear systems)
+- 2026 Day 7 (sparse Gauss-Jordan over rationals)
 - 2023 Days 6, 8, 11, 18, 21 (Various mathematical optimizations)
 - 2022 Day 11 (Modular arithmetic)
 - 2019 Day 10 (GCD for line of sight angles)
@@ -128,6 +129,44 @@ def solve_2x2_system({x1, y1}, {x2, y2}, {target_x, target_y}) do
   end
 end
 ```
+
+## Sparse Gauss-Jordan over Rationals - 2026 Day 7
+
+For named-variable systems (hundreds of variables, underdetermined overall)
+where you need the few variables that *are* determined. Rows are maps
+`var => {num, den}`; keep the pivot set fully reduced so a new equation needs
+one pass over the pivots it mentions. A variable is determined when its pivot
+row contains only itself. Free variables elsewhere do not matter.
+
+```elixir
+# pivots: %{var => {row, const}} with row[var] == 1 and no other pivot var in row
+def add_equation({row, _} = eq, pivots) do
+  {row, c} =
+    row |> Map.keys() |> Enum.filter(&Map.has_key?(pivots, &1))
+    |> Enum.reduce(eq, fn k, {r, _} = acc ->
+      case Map.fetch(r, k) do
+        {:ok, f} -> sub_row(acc, f, pivots[k])   # acc - f * pivot_row
+        :error -> acc
+      end
+    end)
+
+  case Enum.at(row, 0) do
+    nil -> pivots                                 # redundant (check const == 0)
+    {k, f} ->
+      prow = scale({row, c}, 1 / f)               # rational division
+      pivots
+      |> Map.new(fn {pk, {pr, _} = p} ->          # eliminate k everywhere
+        if g = pr[k], do: {pk, sub_row(p, g, prow)}, else: {pk, p}
+      end)
+      |> Map.put(k, prow)
+  end
+end
+```
+
+When several coordinates share the same coefficients (x and y of 2D points),
+carry a tuple of constants instead of solving twice. Simple propagation
+("solve any constraint with one unknown") found under half of what the linear
+solve found: cycles like `B between A and C`, `C is +4,+2 from B` need algebra.
 
 ## Manhattan Distance
 

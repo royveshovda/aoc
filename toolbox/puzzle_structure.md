@@ -65,6 +65,7 @@ finish. Technique details are in the other toolbox files ([index](README.md)).
    | ranges that overlap | sort, then merge in one sweep |
    | groups that join up | union-find or flood fill |
    | "before" and "after" rules | topological sort |
+   | named values defined by each other (offsets, midpoints, sums) that do not all resolve by following definitions: undefined names, repeated names, cycles | a linear system: sparse Gauss-Jordan over rationals, read off the variables that are determined ([2026 day 7](mathematical_algorithms.md#sparse-gauss-jordan-over-rationals-2026-day-7)). One-unknown propagation stalls on cycles |
    | an absurd number of rounds | find the cycle. The state is everything that decides the next step; check that the period is not doubled by a parity effect |
    | no formula in sight | compute small cases and look at the differences between them |
 4. **If it looks NP-hard, look again.** Packing, longest path, travelling
