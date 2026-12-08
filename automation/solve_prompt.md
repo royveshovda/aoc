@@ -90,10 +90,15 @@ that are not on this machine, and tells you nothing about today's puzzle.
    **Exploring in Elixir.** For a hard part, write a script in your
    scratchpad and run it with `timeout 60 mix run <script>.exs`: it sees the
    day's module and `AocKit`. `import AocKit` gives `ints/1`, `uints/1`,
-   `combinations/2` and `permutations/1`; `AocKit.Q` gives exact fractions
-   (`Q.new/2`, `add`, `sub`, `mul`, `div`, `compare`, `to_int`), so neither
-   fractions nor `itertools` are a reason to switch to Python. Solution code
-   may use `AocKit` too. Priority queues: `Heap`; memoisation: `Memoize`.
+   `combinations/2`, `permutations/1`, `bfs/2`, `bfs_to/3`, `dijkstra/2`,
+   `dijkstra_to/3`, `iterate/4` (skip ahead once states repeat), `lcm/1`,
+   `mod_inv/2`, `crt/1`, `merge_ranges/1`, `transpose/1` and `memo/2`.
+   `AocKit.Grid` parses grids into `%{{x, y} => char}` and has `find/2`,
+   `neighbors4/1`, `neighbors8/1`, `turn_left/1`, `turn_right/1`,
+   `manhattan/2` and `draw/1`. `AocKit.Q` gives exact fractions (`Q.new/2`,
+   `add`, `sub`, `mul`, `div`, `compare`, `to_int`). So neither fractions nor
+   `itertools` are a reason to switch to Python. Solution code may use
+   `AocKit` too; each function has its doc and an example in `lib/aoc_kit.ex`.
 
    **Prototype in Python when that is faster.** If you are already working
    out the approach in a `python3` script, you may submit the answer it

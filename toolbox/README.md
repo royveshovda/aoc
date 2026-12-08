@@ -7,8 +7,11 @@ This toolbox contains reusable algorithms, patterns, and code snippets extracted
 search from the input, what part 2 usually does, and when to stop a slow run.
 
 **Helpers in code:** `AocKit` ([lib/aoc_kit.ex](../lib/aoc_kit.ex)) has `ints/1`, `uints/1`,
-`combinations/2`, `permutations/1` and exact fractions (`AocKit.Q`). Use them instead of
+`combinations/2`, `permutations/1`, `bfs/2`, `bfs_to/3`, `dijkstra/2`, `dijkstra_to/3`,
+`iterate/4` (cycle skip), `lcm/1`, `mod_inv/2`, `crt/1`, `merge_ranges/1`, `transpose/1`,
+`memo/2`, grids in `AocKit.Grid` and exact fractions in `AocKit.Q`. Use them instead of
 writing these again, and instead of switching to Python for `fractions` or `itertools`.
+The pages below explain the techniques; the kit is the tested code.
 
 ## Core Algorithms
 

@@ -16,18 +16,19 @@ Dynamic Programming (DP) solves complex problems by breaking them down into simp
 - 2023 Day 12 (Spring records - constraint satisfaction counting)
 - 2022 Day 19 (Robot building - resource optimization with pruning)
 
-## Memoization with `use Memoize`
+## Memoization with `AocKit.memo/2`
 
 ```elixir
-# Add to mix.exs: {:memoize, "~> 1.4"}
-use Memoize
+# lib/aoc_kit.ex: a per-process ETS cache, no dependency
+def fibonacci(n) when n < 2, do: n
 
-defmemo fibonacci(0), do: 0
-defmemo fibonacci(1), do: 1
-defmemo fibonacci(n) when n > 1 do
-  fibonacci(n - 1) + fibonacci(n - 2)
+def fibonacci(n) do
+  AocKit.memo({:fib, n}, fn -> fibonacci(n - 1) + fibonacci(n - 2) end)
 end
 ```
+
+The key must hold every argument that matters plus a tag for the function.
+`AocKit.memo_clear/0` empties the cache. Use it instead of the `memoize` package.
 
 ## Bottom-Up DP with Map (2023 Day 19)
 
@@ -138,24 +139,23 @@ defp compute_result(code, depth, cache) do
 end
 ```
 
-## Top-Down DP with Memoize (2024 Day 11)
+## Top-Down DP with memo (2024 Day 11)
 
 ```elixir
-use Memoize
-
 def count_stones(stones, blinks) do
   stones
   |> Enum.map(&count_single_stone(&1, blinks))
   |> Enum.sum()
 end
 
-defmemo count_single_stone(_stone, 0), do: 1
+def count_single_stone(_stone, 0), do: 1
+def count_single_stone(0, n), do: count_single_stone(1, n - 1)
 
-defmemo count_single_stone(0, n) do
-  count_single_stone(1, n - 1)
+def count_single_stone(stone, n) do
+  AocKit.memo({:stone, stone, n}, fn -> split_or_multiply(stone, n) end)
 end
 
-defmemo count_single_stone(stone, n) do
+defp split_or_multiply(stone, n) do
   digits = Integer.to_string(stone)
   len = String.length(digits)
   
@@ -255,8 +255,8 @@ end
 - **Space Optimization**: Sometimes can reduce space by only keeping last few states
 
 ## Choosing Memoization Strategy
-- **`use Memoize`**: Simplest, clean syntax, good for pure functions
-- **Process Dictionary**: Quick and dirty, single process only
+- **`AocKit.memo/2`**: Simplest, an ETS table per process, good for pure functions
+- **Process Dictionary**: Quick and dirty, single process only; slows garbage collection with many large entries
 - **Explicit Cache Parameter**: More control, can inspect cache
 - **ETS**: Shared across processes, persistent cache
 

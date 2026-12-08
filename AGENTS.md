@@ -103,6 +103,10 @@ heap = Heap.new(fn {a,_}, {b,_} -> a < b end) |> Heap.push({0, start})
 ints("p=+3,-4")               # [3, -4]   (uints/1 ignores minus signs)
 combinations(list, 2)         # itertools.combinations; permutations(list)
 Q.new(1, 3) |> Q.add(Q.new(1, 6))   # exact fractions, #Q<1/2>
+g = AocKit.Grid.parse(input)  # %{{x, y} => char}; Grid.find/2, neighbors4/1, draw/1
+bfs([start], next_fn)         # %{state => steps}; bfs_to/3, dijkstra/2, dijkstra_to/3
+iterate(state, step, 1_000_000_000)  # skips ahead once states repeat
+crt([{a, m}, ...]); lcm(list); merge_ranges(ranges); memo({:tag, args}, fn -> ... end)
 
 # Frequencies, zip, chunk
 Enum.frequencies(list)
@@ -117,7 +121,7 @@ Enum.chunk_every(list, n)
 - Maps with `{x,y}` keys for grids
 - **Avoid `list ++ list` in loops** - prepend and reverse, or use a map, `:array` or ETS for indexed access
 - **Cycle detection** for huge iterations
-- **Memoize** expensive recursive computations
+- **Memoize** expensive recursive computations with `AocKit.memo/2`
 
 ```bash
 # Timeout for slow solutions
