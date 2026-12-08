@@ -145,8 +145,13 @@ commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
    - **Then, within about two minutes:** extend it to at most 25 lines with
      the traps in the real input and how part 2 is likely to change things.
    The solver reads the file only if it needs to, so be direct and specific.
-   Do not write code for it. The advice is a fallback for hard days: on an
-   easy day the solver has submitted before you finish, and that is fine.
+   Do not write code for it. Mark every claim about what works as either
+   **checked** (you ran it on the real input) or **guess**: on 2026 day 7 an
+   unchecked suggestion would not have found the answer. You may check a
+   claim with a short `python3` script or shell tools on the real input,
+   never with `mix` (see above), and only if it takes seconds. The advice
+   is a fallback for hard days: on an easy day the solver has submitted
+   before you finish, and that is fine.
 4. Wait for part 2 the same way
    (`until grep -q "part 2" puzzles/YEAR_DAY.md; do sleep 5; done`, repeated
    if it times out), then append a part 2 section of at most 15 lines.
@@ -180,8 +185,12 @@ Stop all solving 150 minutes after you started, whatever the state.
 
 1. Only once the solver's turn has ended (see step 6):
    `mix aoc.status -y YEAR -d DAY` for the final star count.
-2. `mix test test/YEAR/DAY_test.exs` must pass (only this file). Fix the
-   test file if needed.
+2. `mix test test/YEAR/DAY_test.exs` must pass (only this file), and its
+   real-input tests must assert the accepted answers through the Elixir
+   `p1`/`p2`. If the solver submitted from a Python prototype and the Elixir
+   port is missing or gives another answer, finish the port first: the pull
+   request contains Elixir only, never the prototype. Fix the test file if
+   needed.
 3. Check the report `logs/reports/YEAR_DAY.md`: it exists and follows the
    template in `automation/solve_prompt.md`. Write or repair it if needed.
    Its Timeline section comes from `mix aoc.timeline -y YEAR -d DAY`. The
@@ -198,7 +207,8 @@ Stop all solving 150 minutes after you started, whatever the state.
    `gh pr create --base main --head BRANCH --title "YEAR day DAY: <puzzle title>" --body-file logs/reports/YEAR_DAY_pr.md`.
    The description is for a quick review by the repository owner: stars and
    wrong submissions, the approach for each part in a few lines, runtime, the
-   time from unlock to each star, and anything the reviewer should look at.
+   time from unlock to each star, which parts were submitted from a Python
+   prototype (if any), and anything the reviewer should look at.
    Your own words only: no puzzle text, no input, no answers.
    Do not merge the pull request.
 6. `git checkout -q main`. Uncommitted toolbox edits come along; that is
