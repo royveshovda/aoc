@@ -29,7 +29,7 @@ checkout of the repository. In a rehearsal the task that started you names it.
    runner go straight to `main`, but only in step 8 and within its limits.
 6. Do not edit the solution or test file while the solver is working on them.
    Run only the tests a step names: the day's test file, or
-   `test/aoc_client_test.exs` for runner changes. Never a bare `mix test`,
+   `test/aoc_client_test.exs` and `test/aoc_kit_test.exs` for runner changes. Never a bare `mix test`,
    a whole year, or other days: the full suite is slow, needs inputs that
    are not on this machine, and says nothing about today.
 7. Do not change any scheduled task or app setting. If one needs changing,
@@ -231,7 +231,8 @@ benefits. You are on `main` now. For each thing worth changing:
 - **Apply it** if it is a toolbox note, a correction or clarification in
   `automation/*.md`, `AGENTS.md` or `toolbox/`, or a bug fix or small
   improvement in `lib/aoc_*.ex` or `lib/mix/tasks/`. For code, add or adjust
-  a test in `test/aoc_client_test.exs`. Keep each change small and separate.
+  a test in `test/aoc_client_test.exs` (or `test/aoc_kit_test.exs` for
+  `AocKit`). Keep each change small and separate.
 - **Only propose it** (write it down, do not apply it) if any of these is
   true: it would loosen a hard rule in this file or in `solve_prompt.md`; it
   would loosen what `mix aoc.submit` refuses or its limit of 3 wrong answers;
@@ -240,7 +241,7 @@ benefits. You are on `main` now. For each thing worth changing:
   are not confident it is safe for an unattended run tomorrow.
 
 Before pushing, all of these must hold: `mix compile` has no errors,
-`mix test test/aoc_client_test.exs` passes, and `git status --porcelain`
+`mix test test/aoc_client_test.exs test/aoc_kit_test.exs` passes, and `git status --porcelain`
 shows only files you meant to change. Then:
 
 ```bash
