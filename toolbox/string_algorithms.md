@@ -516,6 +516,31 @@ end
 
 **Pattern:** When problem asks "how long" not "what is", calculate don't build.
 
+## 9. Character at Position in a Self-Referential String (2026 Day 8)
+
+**Problem:** A string grows by appending copies of its own earlier parts
+(step `k` appends the `k` letters starting at the `k`th letter, reversed).
+Asked for letters at position ~10^14, far too long to build.
+
+**Approach:** Map the position back to an earlier one until it lands in the
+seed. With seed length `n`, step `k`'s block starts at `n + (k-1)k/2`; find
+`k` with an integer square root, then offset `o` inside the block maps to
+source index `2k - 2 - o` (0-indexed, reversal applied). Each hop shrinks the
+position from ~k^2/2 to ~2k, so a few hops reach the seed.
+
+```elixir
+def char_at(s, n, pos) when pos < n, do: :binary.at(s, pos)
+def char_at(s, n, pos) do
+  k = step_for(n, pos)              # smallest k with n + k(k+1)/2 > pos
+  o = pos - (n + div((k - 1) * k, 2))
+  char_at(s, n, 2 * k - 2 - o)
+end
+```
+
+**When to Use:** Any "string extended from itself" / "look-and-copy"
+construction where only some positions are asked for. Same idea as the
+dragon curve and decompression-length tricks: index, don't build.
+
 ## 7. Dragon Curve & Fractal Generation
 
 **Problem:** Generate strings using recursive fractal patterns (2016 Day 16).
