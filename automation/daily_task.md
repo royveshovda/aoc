@@ -113,7 +113,8 @@ filled in:
 > submitted with `mix aoc.submit` as that file describes; do it without
 > asking. Someone else commits: skip its step 10. An orchestrator is
 > available, so use `NEED_ADVICE:` as that file describes. Speed from the
-> unlock to the second star is what matters.
+> unlock to the second star is what matters. Name the model you run as in
+> your last message.
 
 Start it right away, also before the unlock: it reads its instructions while
 it waits, and its first command sleeps until the puzzle opens.
@@ -145,8 +146,14 @@ commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
      misread.
    - **Then, within about two minutes:** extend it to at most 25 lines with
      the traps in the real input and how part 2 is likely to change things.
+   Before each pass, check whether the solver already has that part:
+   `grep -q "submit p1.*correct" logs/YEAR_DAY_events.log` (`p2` for part 2).
+   Skip a pass whose part is accepted; on a quick day that is most of them.
    The solver reads the file only if it needs to, so be direct and specific.
-   Do not write code for it. Mark every claim about what works as either
+   Do not write code for it. If you checked an answer with your own script,
+   you may give the value, marked **checked, cross-check only**: the solver
+   submits only what its own code produces, and uses yours to catch a
+   mismatch. Mark every claim about what works as either
    **checked** (you ran it on the real input) or **guess**: on 2026 day 7 an
    unchecked suggestion would not have found the answer. You may check a
    claim with a short `python3` script or shell tools on the real input,
@@ -155,14 +162,16 @@ commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
    before you finish, and that is fine.
 4. Wait for part 2 the same way
    (`until grep -q "part 2" puzzles/YEAR_DAY.md; do sleep 5; done`, repeated
-   if it times out), then append a part 2 section of at most 15 lines.
+   if it times out), then append a part 2 section of at most 15 lines,
+   unless part 2 is already accepted.
 
-The Agent tool tells you when the solver's turn ends. A plain `sleep`
-command may be refused, so when you have nothing left to do, wait on a
-condition instead: `until [ -s logs/reports/YEAR_DAY.md ]; do sleep 10; done`
-(Bash timeout 600000 ms, repeated if it times out). The solver still works
-for a short while after the report appears; wait for its turn to end before
-step 7.
+The signal that the solver's turn has ended is the Agent tool's completion
+notification, nothing else. A plain `sleep` command may be refused, so when
+you have nothing left to do, wait on a condition instead:
+`until [ -s logs/reports/YEAR_DAY.md ]; do sleep 10; done` (Bash timeout
+600000 ms, repeated if it times out). The report appears while the solver is
+still writing its last message: after it appears, read files if you like (no
+`mix`), and start step 7 only when the notification has arrived.
 
 When the solver's turn ends (stop any wait from the list above first):
 
@@ -301,4 +310,5 @@ DAY. Differences from a real run:
   proposals to `logs/improvements.md` in REPO.
 - A rehearsal never switches branches. Once a part is "accepted",
   `mix aoc.status` shows its answer, as on a real day.
-- Step 9: as on a real day, without the pull request link.
+- Step 9: as on a real day, without the pull request link. The report may
+  say "Stars: 2/2 (dry run)"; that is fine.
