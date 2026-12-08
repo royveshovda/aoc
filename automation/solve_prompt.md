@@ -87,10 +87,17 @@ that are not on this machine, and tells you nothing about today's puzzle.
    If the real input has not finished after about 15 seconds, the approach is
    wrong: stop, rethink, and do not wait for it.
 
+   **Exploring in Elixir.** For a hard part, write a script in your
+   scratchpad and run it with `timeout 60 mix run <script>.exs`: it sees the
+   day's module and `AocKit`. `import AocKit` gives `ints/1`, `uints/1`,
+   `combinations/2` and `permutations/1`; `AocKit.Q` gives exact fractions
+   (`Q.new/2`, `add`, `sub`, `mul`, `div`, `compare`, `to_int`), so neither
+   fractions nor `itertools` are a reason to switch to Python. Solution code
+   may use `AocKit` too. Priority queues: `Heap`; memoisation: `Memoize`.
+
    **Prototype in Python when that is faster.** If you are already working
-   out the approach in a `python3` script (exploring a hard part, as on 2026
-   day 7), you may submit the answer it prints without porting it to Elixir
-   first. Conditions: it ran on the real input file, it reproduced the
+   out the approach in a `python3` script, you may submit the answer it
+   prints without porting it to Elixir first. Conditions: it ran on the real input file, it reproduced the
    puzzle's worked example for that part where there is one, and it prints
    the answer itself (no hand edits). Keep the script in the scratchpad, not
    in the repository. Do not start in Python just for this: when Elixir is as

@@ -6,6 +6,10 @@ This toolbox contains reusable algorithms, patterns, and code snippets extracted
 **Start here:** [How Advent of Code puzzles are built](puzzle_structure.md) - sizing the
 search from the input, what part 2 usually does, and when to stop a slow run.
 
+**Helpers in code:** `AocKit` ([lib/aoc_kit.ex](../lib/aoc_kit.ex)) has `ints/1`, `uints/1`,
+`combinations/2`, `permutations/1` and exact fractions (`AocKit.Q`). Use them instead of
+writing these again, and instead of switching to Python for `fractions` or `itertools`.
+
 ## Core Algorithms
 
 ### Graph & Search Algorithms

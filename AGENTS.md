@@ -99,6 +99,11 @@ queue = :queue.in(next, queue)
 heap = Heap.new(fn {a,_}, {b,_} -> a < b end) |> Heap.push({0, start})
 {min, heap} = {Heap.root(heap), Heap.pop(heap)}
 
+# Helpers in lib/aoc_kit.ex (import AocKit; alias AocKit.Q)
+ints("p=+3,-4")               # [3, -4]   (uints/1 ignores minus signs)
+combinations(list, 2)         # itertools.combinations; permutations(list)
+Q.new(1, 3) |> Q.add(Q.new(1, 6))   # exact fractions, #Q<1/2>
+
 # Frequencies, zip, chunk
 Enum.frequencies(list)
 Enum.zip(list1, list2)

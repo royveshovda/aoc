@@ -138,6 +138,10 @@ where you need the few variables that *are* determined. Rows are maps
 one pass over the pivots it mentions. A variable is determined when its pivot
 row contains only itself. Free variables elsewhere do not matter.
 
+Use `AocKit.Q` (`lib/aoc_kit.ex`) for the coefficients instead of hand-rolled
+`{num, den}` tuples: `Q.add/2`, `Q.sub/2`, `Q.mul/2`, `Q.div/2`, `Q.zero?/1`
+accept integers too.
+
 ```elixir
 # pivots: %{var => {row, const}} with row[var] == 1 and no other pivot var in row
 def add_equation({row, _} = eq, pivots) do
