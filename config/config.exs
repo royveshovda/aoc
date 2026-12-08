@@ -28,13 +28,5 @@ if aoc_token in [nil, ""] do
   IO.warn("AOC_TOKEN is not set: fetching puzzle inputs will fail", [])
 end
 
-config :advent_of_code_utils,
-  auto_compile?: true,
-  session: aoc_token,
-  time_calls?: true,
-  gen_tests?: true,
-  # Use AoC's own clock (EST) to decide what "today" is, wherever this runs.
-  time_zone: :aoc
-
 config :iex,
   inspect: [charlists: :as_lists]

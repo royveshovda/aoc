@@ -1,7 +1,9 @@
 # Advent of Code in Elixir
 
 My [Advent of Code](https://adventofcode.com) solutions in Elixir, 2015 to
-2026, built on [advent_of_code_utils](https://hexdocs.pm/advent_of_code_utils/).
+2026. The `aoc` macros and mix tasks started out as
+[advent_of_code_utils](https://github.com/mathsaey/advent_of_code_utils) and now
+live in `lib/` ([notice](THIRD_PARTY_NOTICES.md)).
 Since 2026 an unattended runner solves each day as it unlocks and opens a
 pull request for review (see [automation/](automation/README.md)).
 
@@ -52,6 +54,4 @@ needs every year's input on the machine, so run one day's file at a time.
 
 ## Resources
 
-- [advent_of_code_utils cheatsheet](https://hexdocs.pm/advent_of_code_utils/cheatsheet.html)
-  and [source](https://github.com/mathsaey/advent_of_code_utils/)
 - [Elixir `Enum`](https://hexdocs.pm/elixir/Enum.html)

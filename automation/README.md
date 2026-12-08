@@ -31,7 +31,7 @@ use **Run now** on the task in the app.
 | `mix aoc.puzzle -y Y -d D [--wait MIN]` | Saves part 1 (and part 2 once unlocked) as Markdown in `puzzles/`, plus the example files |
 | `mix aoc.submit -y Y -d D -p P ANSWER` | Guarded submit. Exit codes: 0 correct, 1 wrong, 2 rate-limited, 3 refused. A correct part 1 also fetches and prints part 2 |
 | `mix aoc.timeline -y Y -d D` | Fetch and submission times of a day, relative to the unlock (from `logs/Y_D_events.log`) |
-| `mix aoc -y Y -d D` / `mix aoc.get` | (library) Skeleton, test, input and examples. The automation uses `mix aoc.start` instead |
+| `mix aoc -y Y -d D` / `mix aoc.gen` / `mix aoc.get` | Skeleton and test file, and input and examples (through `AocClient`), for working by hand. The automation uses `mix aoc.start` instead |
 
 `mix aoc.submit` refuses blank answers, answers already rejected, answers
 outside earlier too high/too low bounds, parts already solved, any submit

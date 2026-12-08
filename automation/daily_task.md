@@ -29,7 +29,8 @@ checkout of the repository. In a rehearsal the task that started you names it.
    runner go straight to `main`, but only in step 8 and within its limits.
 6. Do not edit the solution or test file while the solver is working on them.
    Run only the tests a step names: the day's test file, or
-   `test/aoc_client_test.exs` and `test/aoc_kit_test.exs` for runner changes. Never a bare `mix test`,
+   `test/aoc_client_test.exs`, `test/aoc_kit_test.exs` and `test/aoc_test.exs`
+   for runner changes. Never a bare `mix test`,
    a whole year, or other days: the full suite is slow, needs inputs that
    are not on this machine, and says nothing about today.
 7. Do not change any scheduled task or app setting. If one needs changing,
@@ -241,7 +242,7 @@ benefits. You are on `main` now. For each thing worth changing:
   are not confident it is safe for an unattended run tomorrow.
 
 Before pushing, all of these must hold: `mix compile` has no errors,
-`mix test test/aoc_client_test.exs test/aoc_kit_test.exs` passes, and `git status --porcelain`
+`mix test test/aoc_client_test.exs test/aoc_kit_test.exs test/aoc_test.exs` passes, and `git status --porcelain`
 shows only files you meant to change. Then:
 
 ```bash
