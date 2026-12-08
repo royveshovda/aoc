@@ -20,8 +20,6 @@ defmodule Aoc.MixProject do
       {:nimble_parsec, "~> 1.4.2"},
       # {:arrays, "~> 2.1.1"}, # Temporarily disabled due to type_check incompatibility with Elixir 1.19
       {:heap, "~> 3.0"},
-      {:qex, "~> 0.5"},
-      {:memoize, "~> 1.4"},
       {:mix_test_watch, "~> 1.4.0", only: :dev},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
     ]

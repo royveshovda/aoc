@@ -1,8 +1,6 @@
 import AOC
 
 aoc 2016, 14 do
-  use Memoize
-
   @moduledoc """
   https://adventofcode.com/2016/day/14
   """
@@ -23,13 +21,17 @@ aoc 2016, 14 do
     find_64th_key(salt, &hash_stretched/2)
   end
 
-  defmemo hash_once(salt, i) do
-    :crypto.hash(:md5, salt <> Integer.to_string(i)) |> Base.encode16(case: :lower)
+  def hash_once(salt, i) do
+    AocKit.memo({:hash_once, salt, i}, fn ->
+      :crypto.hash(:md5, salt <> Integer.to_string(i)) |> Base.encode16(case: :lower)
+    end)
   end
 
-  defmemo hash_stretched(salt, i) do
-    Enum.reduce(1..2017, salt <> Integer.to_string(i), fn _, acc ->
-      :crypto.hash(:md5, acc) |> Base.encode16(case: :lower)
+  def hash_stretched(salt, i) do
+    AocKit.memo({:hash_stretched, salt, i}, fn ->
+      Enum.reduce(1..2017, salt <> Integer.to_string(i), fn _, acc ->
+        :crypto.hash(:md5, acc) |> Base.encode16(case: :lower)
+      end)
     end)
   end
 
