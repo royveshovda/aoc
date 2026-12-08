@@ -3,7 +3,7 @@ defmodule AocClient do
   Small Advent of Code client used by the automation tasks
   (`mix aoc.puzzle`, `mix aoc.status`, `mix aoc.submit`).
 
-  `advent_of_code_utils` only fetches inputs and examples. This module adds:
+  `mix aoc.get` uses it for inputs and examples. It also covers:
 
     * reading the puzzle description for part 1 and (once unlocked) part 2
     * reading which parts are solved and the accepted answers
@@ -267,7 +267,7 @@ defmodule AocClient do
   end
 
   defp session do
-    case Application.get_env(:advent_of_code_utils, :session) || System.get_env("AOC_TOKEN") do
+    case System.get_env("AOC_TOKEN") do
       token when token in [nil, ""] -> raise "AOC_TOKEN is not set"
       token -> token
     end

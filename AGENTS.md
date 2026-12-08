@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Elixir AoC workspace using `advent_of_code_utils` for input fetching/boilerplate. Uses `mise` for version management.
+Elixir AoC workspace. The `aoc`/`aoc_test` macros, `mix aoc`, `mix aoc.gen` and `mix aoc.get` live in `lib/aoc_*.ex` and `lib/mix/tasks/` (adapted from advent_of_code_utils, see `THIRD_PARTY_NOTICES.md`). Helpers for solutions: `lib/aoc_kit.ex`. Uses `mise` for version management.
 
 ## Solution Requirements
 
@@ -165,6 +165,5 @@ automation/daily_task.md   # Unattended daily run (Claude app task, see automati
 
 ## Resources
 
-- [advent_of_code_utils](https://hexdocs.pm/advent_of_code_utils/)
 - [Elixir docs](https://hexdocs.pm/elixir/)
 - [r/adventofcode](https://www.reddit.com/r/adventofcode/)
