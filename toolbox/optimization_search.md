@@ -437,6 +437,28 @@ defp propagate_constraints(state, constraints) do
 end
 ```
 
+### Single-loop pipe puzzle (2026 Day 9)
+
+Grid of pipe tiles (`| - F 7 L J`), walls `#` and unknown `.`; every tile has
+exactly two connections. Part 1: arc consistency over per-cell domains (a shape
+survives if, for each side, some neighbour shape agrees on that shared edge;
+edges and walls mean "no connection"). Worklist: when a domain shrinks, requeue
+the 4 neighbours. Part 2: every non-wall tile on one closed loop (a Hamiltonian
+cycle). Model the *edges* as on/off/unknown, not the cells:
+
+- cell with 2 `on` edges: rest `off`; `on + unknown == 2`: those are `on`;
+  `on > 2` or `on + unknown < 2`: contradiction.
+- keep `ends` (fragment endpoint => other endpoint). Turning `{a, b}` on links
+  `ends[a]` and `ends[b]`; if they are already each other's ends it closes a
+  loop, allowed only when `on == cell count`. After a merge, mark the edge
+  between the two new ends `off` (premature closure).
+- branch on an unknown edge at a fragment endpoint (`on` first, then `off`),
+  with immutable maps so backtracking is free.
+
+On 140x140 (17k cells) this solved in ~0.2 s. An independent check found that
+the two propagation rules alone settle the whole board, provided the
+premature-closure rule fires at every merge; the branching is only a fallback.
+
 ## 6. Beam Search
 
 **Problem:** Limit memory in large state spaces by keeping only top-K states.
