@@ -315,6 +315,25 @@ end
 - State = `{positions, collected}` - robots share collected items
 - Use `List.replace_at/3` to update single robot position
 
+## Broadcast Moves, Many Robots, Max-Distance Heuristic (2026 Day 10)
+
+Every robot gets the same move each step (a blocked robot stays put); the goal
+is all robots on a goal cell at once. Joint state is the tuple of positions, so
+the product space can be astronomically large (12 robots in 17-cell mazes is
+17^12). A* with `h = max over robots of BFS distance to its nearest goal`
+(admissible: one move brings each robot at most one step closer) expands only a
+tiny part of it: under 1.5 s per region in Elixir, including two ~1000-cell
+mazes. Precompute the goal distances with one multi-source BFS from all goals.
+
+```elixir
+h = fn st -> st |> Tuple.to_list() |> Enum.map(&Map.fetch!(dist, &1)) |> Enum.max() end
+# goal reached when popped f == g, i.e. h == 0
+```
+
+Part 1 of the same day (robots moved one at a time, no interaction) is plain
+min-cost assignment: BFS distance matrix, then bitmask DP over shelters
+(`n * 2^n`, fine up to ~20); 12! permutations is too many.
+
 ## Key Points
 - **Dijkstra**: Guarantees shortest path in weighted graphs (non-negative weights)
 - **A***: Faster than Dijkstra when good heuristic available
