@@ -1,6 +1,8 @@
 # Day-Specific Patterns & Gotchas
 
-Quick reference for patterns learned from specific AoC days. Organized by year.
+Quick reference for patterns learned from specific AoC days. Organized by year,
+newest first. Add a missing year as a new `## YEAR`
+section in that order, and day lines in day order.
 
 ## 2026
 
@@ -22,34 +24,18 @@ Quick reference for patterns learned from specific AoC days. Organized by year.
 - **Path counting (Day 11)**: Directed graph; parse `node: neighbors...`. Count distinct paths start→target with DFS + memoization; guard against cycles. For “must visit X/Y” constraints, add bitmask state to memo (e.g., 2 bits for required nodes).
 - **Relaxed Constraints (Day 12)**: Problem looked like 2D bin packing (NP-hard), but Part 1 only required checking if `Region Area >= Sum(Present Areas)`. Always check simple bounds/heuristics before implementing complex solvers.
 
-## 2016
+## 2020
 
-- **Keypad/Grid navigation**: Use `Map.has_key?(grid, new_pos)` for boundary checking on irregular grids
-
-## 2017
-
-- **Hexagonal grids (Day 11)**: Cube coords `{x,y,z}` where `x+y+z=0`, distance = `(|x|+|y|+|z|)/2`
-- **Concurrent programs (Day 18)**: Run until blocked, exchange messages, deadlock = both blocked with empty queues
-- **Circular buffer (Day 17)**: Track only target position, not full buffer. O(n) vs O(n²)
-- **Particle simulations (Day 20)**: Long-term = acceleration dominates. Group by position for collisions
-- **Pattern matching with transforms (Day 21)**: Pre-generate all 8 orientations during parsing
-- **Component building (Day 24)**: DFS with backtracking, track used components
-
-## 2018
-
-- **Grid power/sums (Day 11)**: Summed area table for O(1) rectangle queries
-- **Turn-based collision (Day 13)**: Sort by position each tick, check collisions during processing
-- **Combat simulation (Day 15)**: Remove self from map during BFS! Reading order tiebreaks. BFS backward from target
-- **Reverse-engineering opcodes (Day 16)**: Constraint sets + iterative satisfaction
-- **Water flow (Day 17)**: Recursive flood-fill. **Water rises** - check row above when settling
-- **Cellular automaton (Day 18)**: Cycle detection for huge iterations
-- **VM with IP binding (Day 19)**: Reverse-engineer for Part 2 (e.g., sum of divisors)
-- **Regex pathfinding (Day 20)**: Track all positions, branches split/merge
-- **VM halt analysis (Day 21)**: Find comparison value, cycle detection for Part 2
-- **Dijkstra with tools (Day 22)**: State = `{pos, tool}`, extend map beyond target
-- **3D octree search (Day 23)**: Subdivide cubes, priority by count then distance
-- **Combat with boosts (Day 24)**: Binary search boost. Watch for stalemates
-- **4D constellations (Day 25)**: Connected components, Manhattan distance ≤ 3
+- **Bag containment rules (Day 7)**: Parse → graph. Reverse graph for "which can contain X", recursive count for "how many inside X"
+- **Adapter chain DP (Day 10)**: Sort adapters, `ways[j] = sum(ways[i])` for valid predecessors
+- **Seating cellular automaton (Day 11)**: Part 1=adjacent, Part 2=line-of-sight (skip floor until seat)
+- **Bus schedule CRT (Day 13)**: Sieving approach - find t satisfying constraints one at a time, multiply step by modulus
+- **Bitmask with floating bits (Day 14)**: Part 2 expands X→{0,1}, generates 2^n addresses
+- **Grammar matching with recursion (Day 19)**: Parser returns all possible remainders. Handles ambiguous/recursive rules
+- **Image tile assembly (Day 20)**: Match edges (8 orientations). Corners have 2 unmatched edges. Assemble by constraint propagation
+- **Recursive card game (Day 22)**: Track seen states to prevent infinite loops. Sub-games use deck copies
+- **Circular linked list with :array (Day 23)**: `array[cup] = next_cup` for O(1) operations. Critical for 10M moves
+- **Hex grid with axial coords (Day 24)**: `{q, r}` coords, 6 directions. Game of Life on hex grid
 
 ## 2019
 
@@ -69,18 +55,34 @@ Quick reference for patterns learned from specific AoC days. Organized by year.
 - **Recursive Game of Life (Day 24)**: Center tile is portal. Edge neighbors connect to outer level
 - **Text adventure (Day 25)**: DFS exploration, collect safe items, try all 2^n combinations at checkpoint
 
-## 2020
+## 2018
 
-- **Bag containment rules (Day 7)**: Parse → graph. Reverse graph for "which can contain X", recursive count for "how many inside X"
-- **Adapter chain DP (Day 10)**: Sort adapters, `ways[j] = sum(ways[i])` for valid predecessors
-- **Seating cellular automaton (Day 11)**: Part 1=adjacent, Part 2=line-of-sight (skip floor until seat)
-- **Bus schedule CRT (Day 13)**: Sieving approach - find t satisfying constraints one at a time, multiply step by modulus
-- **Bitmask with floating bits (Day 14)**: Part 2 expands X→{0,1}, generates 2^n addresses
-- **Grammar matching with recursion (Day 19)**: Parser returns all possible remainders. Handles ambiguous/recursive rules
-- **Image tile assembly (Day 20)**: Match edges (8 orientations). Corners have 2 unmatched edges. Assemble by constraint propagation
-- **Recursive card game (Day 22)**: Track seen states to prevent infinite loops. Sub-games use deck copies
-- **Circular linked list with :array (Day 23)**: `array[cup] = next_cup` for O(1) operations. Critical for 10M moves
-- **Hex grid with axial coords (Day 24)**: `{q, r}` coords, 6 directions. Game of Life on hex grid
+- **Grid power/sums (Day 11)**: Summed area table for O(1) rectangle queries
+- **Turn-based collision (Day 13)**: Sort by position each tick, check collisions during processing
+- **Combat simulation (Day 15)**: Remove self from map during BFS! Reading order tiebreaks. BFS backward from target
+- **Reverse-engineering opcodes (Day 16)**: Constraint sets + iterative satisfaction
+- **Water flow (Day 17)**: Recursive flood-fill. **Water rises** - check row above when settling
+- **Cellular automaton (Day 18)**: Cycle detection for huge iterations
+- **VM with IP binding (Day 19)**: Reverse-engineer for Part 2 (e.g., sum of divisors)
+- **Regex pathfinding (Day 20)**: Track all positions, branches split/merge
+- **VM halt analysis (Day 21)**: Find comparison value, cycle detection for Part 2
+- **Dijkstra with tools (Day 22)**: State = `{pos, tool}`, extend map beyond target
+- **3D octree search (Day 23)**: Subdivide cubes, priority by count then distance
+- **Combat with boosts (Day 24)**: Binary search boost. Watch for stalemates
+- **4D constellations (Day 25)**: Connected components, Manhattan distance ≤ 3
+
+## 2017
+
+- **Hexagonal grids (Day 11)**: Cube coords `{x,y,z}` where `x+y+z=0`, distance = `(|x|+|y|+|z|)/2`
+- **Concurrent programs (Day 18)**: Run until blocked, exchange messages, deadlock = both blocked with empty queues
+- **Circular buffer (Day 17)**: Track only target position, not full buffer. O(n) vs O(n²)
+- **Particle simulations (Day 20)**: Long-term = acceleration dominates. Group by position for collisions
+- **Pattern matching with transforms (Day 21)**: Pre-generate all 8 orientations during parsing
+- **Component building (Day 24)**: DFS with backtracking, track used components
+
+## 2016
+
+- **Keypad/Grid navigation**: Use `Map.has_key?(grid, new_pos)` for boundary checking on irregular grids
 
 ## General Gotchas
 
@@ -91,14 +93,3 @@ Quick reference for patterns learned from specific AoC days. Organized by year.
 - **Assembly interpreters**: Detect multiplication loops, replace with direct calculation
 - **Self-modifying code**: Store instructions in mutable map
 - **Parser with backtracking**: Return list of remainders, not single result. Check if any path consumes all input
-
-```
-
-## General Gotchas
-
-- **Modular arithmetic**: Edge cases at 0 and max position
-- **TSP variants**: Distance matrix + permutations for small sets
-- **String replacement**: Generate all single replacements, deduplicate with MapSet
-- **ETS for performance**: O(1) random access, always cleanup in `try/after`
-- **Assembly interpreters**: Detect multiplication loops, replace with direct calculation
-- **Self-modifying code**: Store instructions in mutable map

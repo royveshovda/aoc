@@ -149,6 +149,8 @@ commands are the ones that count. Use shell tools (`wc`, `head`, `awk`,
    Before each pass, check whether the solver already has that part:
    `grep -q "submit p1.*correct" logs/YEAR_DAY_events.log` (`p2` for part 2).
    Skip a pass whose part is accepted; on a quick day that is most of them.
+   Once part 1 is accepted, spend your time on part 2 only: what in the
+   input suggests how it will scale, and which approach survives that.
    The solver reads the file only if it needs to, so be direct and specific.
    Do not write code for it. If you checked an answer with your own script,
    you may give the value, marked **checked, cross-check only**: the solver

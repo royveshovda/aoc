@@ -17,7 +17,8 @@ Target: year `{{YEAR}}`, day `{{DAY}}`. Module `Y{{YEAR}}.D{{DAY}}`, file
    `mix aoc.puzzle` and `mix aoc.submit`. No curl, no web search, no looking
    up solutions or hints.
 4. Submit only an answer that your code produced from the real input after
-   the example passed (Elixir, or a Python prototype as step 4 allows).
+   the example passed (Elixir, or a Python prototype as step 4 allows). When
+   no worked example fits the code, step 3 says what counts instead.
    Never guess, and never adjust a value by hand. A value in the advice file
    marked "cross-check only" is never your answer: if yours differs, find out
    why before you submit.
@@ -82,6 +83,11 @@ that are not on this machine, and tells you nothing about today's puzzle.
      illustrations and the examples are short inline values in the prose
      (2026 day 2). Then write them straight into the doctest,
      `iex> p1("...")`.
+   - If no worked example fits the code (2024 day 24: the part 2 example is a
+     different kind of circuit from the real input), verify the answer on the
+     real input instead, with a check that does not reuse the solution's
+     logic (there: simulate the repaired circuit). Doctest what you can, and
+     say in the report what was verified and how.
 4. Check the example and compute the real answer in one command:
    ```bash
    mix test test/{{YEAR}}/{{DAY}}_test.exs && timeout 60 mix run -e 'IO.puts(Y{{YEAR}}.D{{DAY}}.p1(File.read!("input/{{YEAR}}_{{DAY}}.txt")))'
