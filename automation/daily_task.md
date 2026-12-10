@@ -119,6 +119,10 @@ filled in:
 Start it right away, also before the unlock: it reads its instructions while
 it waits, and its first command sleeps until the puzzle opens.
 
+If SendMessage is listed as a deferred tool, load it now with ToolSearch
+(`select:SendMessage`), so the first reply to `NEED_ADVICE` does not wait for
+the lookup (2025 day 11 rehearsal).
+
 If the Agent tool is missing, or the subagent cannot be started, do the
 solver's work yourself by following `automation/solve_prompt.md`, and say so
 in the final message.
