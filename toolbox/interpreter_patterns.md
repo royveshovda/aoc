@@ -349,6 +349,26 @@ end
 
 **Key Pattern**: Each program runs until it blocks (waiting for input or terminated), then the other program runs. Deadlock occurs when both are blocked with no messages in flight.
 
+### Counting preimages of a straight-line program (2026 Day 11)
+
+Program of `acc = acc + X` / `acc = X - acc`, each optionally guarded by
+`if acc < Y` / `if acc > Y`; asked how many integer inputs give output `T`.
+Each branch of a step (guard holds: shift or reflect; guard fails: identity)
+is one-to-one, so the answer is the "coverage count" at `T` after pushing
+the whole line `{-big, big, 1}` through the program. The step as a whole is
+not one-to-one: two branches can land on the same value, hence the counts.
+
+- Tracking each piece separately (forward intervals, or backward point sets
+  from `T`) doubles at every guard: 2^n, dead after ~90 of 175 lines.
+- Alternative that also works: run backwards from `[T, T]` on a set of
+  disjoint intervals (not points), merging after every step. Preimage under
+  `if acc < Y`: (inverse(S) clipped to `<= Y-1`) ∪ (S clipped to `>= Y`).
+  Ends at ~127k intervals, so slower (0.6 s in Python) but simple.
+- Instead keep a weighted step function `[{lo, hi, count}]`: split by the
+  guard, shift (`+X`) or reflect (`X - [a, b] = [X-b, X-a]`) the guarded
+  half, then **sum overlapping weights** with a sweep (`+v` at `lo`, `-v` at
+  `hi + 1`) and merge equal neighbours. Stays at ~150 intervals; 5 ms.
+
 ## Performance Considerations
 
 1. **Tail Call Optimization:** Ensure interpreter loop is tail-recursive
