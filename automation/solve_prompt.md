@@ -93,7 +93,11 @@ that are not on this machine, and tells you nothing about today's puzzle.
    mix test test/{{YEAR}}/{{DAY}}_test.exs && timeout 60 mix run -e 'IO.puts(Y{{YEAR}}.D{{DAY}}.p1(File.read!("input/{{YEAR}}_{{DAY}}.txt")))'
    ```
    If the real input has not finished after about 15 seconds, the approach is
-   wrong: stop, rethink, and do not wait for it.
+   wrong: stop, rethink, and do not wait for it. Before choosing the next
+   approach, read `logs/{{YEAR}}_{{DAY}}_advice.md` if it exists: by then the
+   advisor has usually checked an approach on the real input (2026 day 11:
+   a checked approach sat unread for two and a half minutes while two
+   attempts blew up).
 
    **Exploring in Elixir.** For a hard part, write a script in your
    scratchpad and run it with `timeout 60 mix run <script>.exs`: it sees the
