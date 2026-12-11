@@ -5,9 +5,12 @@ aoc 2026, 11 do
   https://adventofcode.com/2026/day/11
 
   A one-register program of `acc = acc + X` / `acc = X - acc` steps, each
-  optionally guarded by `if acc < Y` / `if acc > Y`. Every step is a bijection
-  on the integers, so the number of inputs mapping to a value equals the
-  "coverage count" at that value when pushing the whole integer line through.
+  optionally guarded by `if acc < Y` / `if acc > Y`. Each branch of a step
+  (a shift, a reflection, or the identity when the guard fails) is one-to-one,
+  but a guarded step as a whole is not: a moved value can land on one that
+  stayed. So the number of inputs mapping to a value is a count, found by
+  pushing the whole integer line through and adding the counts where pieces
+  overlap.
   """
 
   @big 10 ** 40
