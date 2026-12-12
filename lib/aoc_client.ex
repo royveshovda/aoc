@@ -102,6 +102,11 @@ defmodule AocClient do
       message =~ "That's the right answer" ->
         {:correct, message}
 
+      # The last day's part 2 has no answer; the site replies with this
+      # instead of "That's the right answer" (2026 day 12).
+      message =~ "finished every puzzle" ->
+        {:correct, message}
+
       message =~ "That's not the right answer" ->
         hint =
           cond do

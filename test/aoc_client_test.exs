@@ -80,6 +80,11 @@ defmodule AocClientTest do
                resp("That's the right answer!  You are one gold star closer.")
              )
 
+    assert {:correct, _} =
+             AocClient.classify_submission(
+               resp("Congratulations!  You've finished every puzzle in Advent of Code 2026!")
+             )
+
     assert {:wrong, :too_high, _} =
              AocClient.classify_submission(
                resp(
