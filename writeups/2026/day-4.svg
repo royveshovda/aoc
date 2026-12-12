@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="A barcode with unreadable cells is wrapped into p columns; the smallest p where every column agrees is the answer"><title>A barcode with unreadable cells is wrapped into p columns; the smallest p where every column agrees is the answer</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="200" rx="8" fill="#ffffff"/>
+<text class="h" x="10" y="20">Problem</text>
+<g class="cell"><rect x="10" y="50" width="28" height="36" style="fill:#e53935"/><rect x="40" y="50" width="28" height="36" style="fill:#43a047"/><rect class="mut" x="70" y="50" width="28" height="36"/><rect x="100" y="50" width="28" height="36" style="fill:#e53935"/><rect class="mut" x="130" y="50" width="28" height="36"/><rect x="160" y="50" width="28" height="36" style="fill:#1e88e5"/><rect x="190" y="50" width="28" height="36" style="fill:#e53935"/><rect x="220" y="50" width="28" height="36" style="fill:#43a047"/><rect class="mut" x="250" y="50" width="28" height="36"/><rect x="280" y="50" width="28" height="36" style="fill:#e53935"/></g>
+<g class="mid b"><text x="84" y="73">?</text><text x="144" y="73">?</text><text x="264" y="73">?</text></g>
+<text x="10" y="116">A short colour list is printed again and again,</text>
+<text x="10" y="134">cut at the barcode's length. Some cells are</text>
+<text x="10" y="152">unreadable. What is the shortest list that fits?</text>
+<text class="h" x="380" y="20">Solution</text>
+<text class="b" x="380" y="44">p = 2</text>
+<g class="cell sm"><rect x="380" y="52" width="22" height="22" style="fill:#e53935"/><rect x="404" y="52" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="380" y="76" width="22" height="22"/><rect x="404" y="76" width="22" height="22" style="fill:#e53935"/><rect class="mut" x="380" y="100" width="22" height="22"/><rect x="404" y="100" width="22" height="22" style="fill:#1e88e5"/><rect x="380" y="124" width="22" height="22" style="fill:#e53935"/><rect x="404" y="124" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="380" y="148" width="22" height="22"/><rect x="404" y="148" width="22" height="22" style="fill:#e53935"/></g>
+<rect class="ln accs" x="401" y="49" width="28" height="124" style="stroke-width:2.5"/>
+<text class="acct b" x="410" y="190">✗</text>
+<text class="b" x="470" y="44">p = 3</text>
+<g class="cell sm"><rect x="470" y="52" width="22" height="22" style="fill:#e53935"/><rect x="494" y="52" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="518" y="52" width="22" height="22"/><rect x="470" y="76" width="22" height="22" style="fill:#e53935"/><rect class="mut" x="494" y="76" width="22" height="22"/><rect x="518" y="76" width="22" height="22" style="fill:#1e88e5"/><rect x="470" y="100" width="22" height="22" style="fill:#e53935"/><rect x="494" y="100" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="518" y="100" width="22" height="22"/><rect x="470" y="124" width="22" height="22" style="fill:#e53935"/></g>
+<text class="b" x="497" y="168">✓</text>
+<text x="556" y="60">Wrap the barcode</text><text x="556" y="78">into p columns.</text>
+<text x="556" y="106">p = 2: one column has</text><text x="556" y="124">green, red and blue.</text>
+<text class="acct" x="556" y="152">p = 3: every column</text><text class="acct" x="556" y="170">agrees, so the list</text><text class="acct" x="556" y="188">is red, green, blue.</text>
+</svg>

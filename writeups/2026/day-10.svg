@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" width="720" height="254" role="img" aria-label="Each move goes to every robot at once; a distance map from the shelters gives an A* heuristic: the largest distance any robot still has to go"><title>Each move goes to every robot at once; a distance map from the shelters gives an A* heuristic: the largest distance any robot still has to go</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="254" rx="8" fill="#ffffff"/>
+<defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="grid"><rect x="20" y="60" width="96" height="72"/><rect x="160" y="60" width="96" height="72"/></g>
+<g class="ln th dim"><line x1="44" y1="60" x2="44" y2="132"/><line x1="68" y1="60" x2="68" y2="132"/><line x1="92" y1="60" x2="92" y2="132"/><line x1="20" y1="84" x2="116" y2="84"/><line x1="20" y1="108" x2="116" y2="108"/><line x1="184" y1="60" x2="184" y2="132"/><line x1="208" y1="60" x2="208" y2="132"/><line x1="232" y1="60" x2="232" y2="132"/><line x1="160" y1="84" x2="256" y2="84"/><line x1="160" y1="108" x2="256" y2="108"/></g>
+<rect class="wall" x="184" y="84" width="24" height="24"/>
+<rect class="shel" x="23" y="87" width="18" height="18"/><rect class="shel" x="163" y="63" width="18" height="18"/>
+<circle class="ghost" cx="104" cy="96" r="8"/><circle class="acc" cx="80" cy="96" r="8"/><circle class="acc" cx="220" cy="96" r="8"/>
+<line class="ln accs" x1="98" y1="96" x2="90" y2="96" marker-end="url(#a10)"/>
+<text class="b" x="120" y="48">←</text><text x="136" y="48">sent to both</text>
+<text class="sm" x="160" y="150">blocked: stays put</text>
+<text x="10" y="180">Square: shelter. Every robot must sit on one</text>
+<text x="10" y="198">at the same moment. Fewest moves?</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="grid"><rect x="380" y="60" width="96" height="72"/><rect x="510" y="60" width="96" height="72"/></g>
+<g class="ln th dim"><line x1="404" y1="60" x2="404" y2="132"/><line x1="428" y1="60" x2="428" y2="132"/><line x1="452" y1="60" x2="452" y2="132"/><line x1="380" y1="84" x2="476" y2="84"/><line x1="380" y1="108" x2="476" y2="108"/><line x1="534" y1="60" x2="534" y2="132"/><line x1="558" y1="60" x2="558" y2="132"/><line x1="582" y1="60" x2="582" y2="132"/><line x1="510" y1="84" x2="606" y2="84"/><line x1="510" y1="108" x2="606" y2="108"/></g>
+<rect class="wall" x="534" y="84" width="24" height="24"/>
+<circle class="ring" cx="464" cy="96" r="10"/><circle class="ring" cx="570" cy="96" r="10"/>
+<g class="sm mid">
+<text x="392" y="77">1</text><text x="416" y="77">2</text><text x="440" y="77">3</text><text x="464" y="77">4</text>
+<text class="acct b" x="392" y="101">0</text><text x="416" y="101">1</text><text x="440" y="101">2</text><text x="464" y="101">3</text>
+<text x="392" y="125">1</text><text x="416" y="125">2</text><text x="440" y="125">3</text><text x="464" y="125">4</text>
+<text class="acct b" x="522" y="77">0</text><text x="546" y="77">1</text><text x="570" y="77">2</text><text x="594" y="77">3</text>
+<text x="522" y="101">1</text><text x="570" y="101">3</text><text x="594" y="101">4</text>
+<text x="522" y="125">2</text><text x="546" y="125">3</text><text x="570" y="125">4</text><text x="594" y="125">5</text></g>
+<text x="625" y="80">distance to</text><text x="625" y="98">the nearest</text><text x="625" y="116">shelter</text>
+<text class="acct" x="380" y="166">h = max(3, 3) = 3</text>
+<text x="380" y="190">A* over the tuple of all robot positions.</text><text x="380" y="208">h never overestimates, so the first goal</text>
+<text x="380" y="226">popped is optimal; it skips almost all</text>
+<text x="380" y="244">of the 13¹² joint states.</text>
+</svg>

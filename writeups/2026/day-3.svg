@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="Trees on a grid form squares; turning the vector between two trees by 90 degrees gives the other two corners to check"><title>Trees on a grid form squares; turning the vector between two trees by 90 degrees gives the other two corners to check</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="260" rx="8" fill="#ffffff"/>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="dots"><circle cx="30" cy="45" r="2"/><circle cx="54" cy="45" r="2"/><circle cx="78" cy="45" r="2"/><circle cx="102" cy="45" r="2"/><circle cx="126" cy="45" r="2"/><circle cx="150" cy="45" r="2"/><circle cx="174" cy="45" r="2"/>
+<circle cx="30" cy="69" r="2"/><circle cx="102" cy="69" r="2"/><circle cx="126" cy="69" r="2"/><circle cx="150" cy="69" r="2"/><circle cx="174" cy="69" r="2"/>
+<circle cx="30" cy="93" r="2"/><circle cx="54" cy="93" r="2"/><circle cx="78" cy="93" r="2"/><circle cx="102" cy="93" r="2"/><circle cx="150" cy="93" r="2"/><circle cx="174" cy="93" r="2"/>
+<circle cx="30" cy="117" r="2"/><circle cx="102" cy="117" r="2"/><circle cx="126" cy="117" r="2"/><circle cx="150" cy="117" r="2"/>
+<circle cx="54" cy="141" r="2"/><circle cx="78" cy="141" r="2"/><circle cx="102" cy="141" r="2"/><circle cx="126" cy="141" r="2"/><circle cx="174" cy="141" r="2"/>
+<circle cx="54" cy="165" r="2"/><circle cx="78" cy="165" r="2"/><circle cx="102" cy="165" r="2"/><circle cx="126" cy="165" r="2"/><circle cx="150" cy="165" r="2"/>
+<circle cx="30" cy="189" r="2"/><circle cx="54" cy="189" r="2"/><circle cx="78" cy="189" r="2"/><circle cx="102" cy="189" r="2"/><circle cx="126" cy="189" r="2"/><circle cx="150" cy="189" r="2"/></g>
+<rect class="ln" x="54" y="69" width="48" height="48"/>
+<polygon class="ln accs" points="126,93 174,117 150,165 102,141"/>
+<g class="tree"><circle cx="54" cy="69" r="6"/><circle cx="102" cy="69" r="6"/><circle cx="54" cy="117" r="6"/><circle cx="102" cy="117" r="6"/><circle cx="126" cy="93" r="6"/><circle cx="174" cy="117" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="102" cy="141" r="6"/><circle cx="30" cy="165" r="6"/><circle cx="150" cy="45" r="6"/><circle cx="78" cy="189" r="6"/><circle cx="174" cy="189" r="6"/></g>
+<text x="200" y="80">Part 1: squares</text><text x="200" y="98">along the grid</text>
+<text class="acct" x="200" y="140">Part 2: squares</text><text class="acct" x="200" y="158">at any angle</text>
+<text x="10" y="225">Count the squares with a tree on every corner.</text>
+<text class="h" x="380" y="20">Solution</text>
+<polygon class="ln dash" points="420,160 500,130 530,210 450,240"/>
+<polygon class="ln accs" points="420,160 500,130 470,50 390,80"/>
+<line class="ln" x1="420" y1="160" x2="500" y2="130" marker-end="url(#a3)" style="stroke-width:2.5"/>
+<line class="ln accs" x1="420" y1="160" x2="390" y2="80" marker-end="url(#a3)"/>
+<g class="tree"><circle cx="420" cy="160" r="6"/><circle cx="500" cy="130" r="6"/></g>
+<circle class="ring" cx="390" cy="80" r="8"/><circle class="ring" cx="470" cy="50" r="8"/>
+<text x="404" y="180">a</text><text x="508" y="150">b</text><text x="388" y="126">r</text><text x="456" y="138">v</text>
+<text x="560" y="60">v = b − a</text>
+<text x="560" y="80">r = v turned 90°</text>
+<text class="acct" x="560" y="100">trees at a+r, b+r?</text>
+<text x="560" y="120">also a−r, b−r</text>
+<text x="560" y="140">(dashed side)</text>
+<text x="560" y="170">every square has 4</text>
+<text x="560" y="188">edges, so divide</text>
+<text x="560" y="206">the count by 4</text>
+</svg>
