@@ -163,6 +163,19 @@ mix aoc.start / aoc.status / aoc.submit   # Fetch at unlock, progress, guarded s
 automation/daily_task.md   # Unattended daily run (Claude app task, see automation/README.md)
 ```
 
+## Working agreements (owner's choices)
+
+For agents working on this repository, in a session or in an unattended run:
+
+- **Keep everything in the repo.** Anything needed later (next year included) goes in this repository, not in an agent's memory or other local notes.
+- **Solutions** (`lib/YYYY/`, `test/YYYY/`) reach `main` only through a pull request. Do not merge it unless the owner says so.
+- **Runner fixes** (`automation/`, `toolbox/`, `AGENTS.md`, `lib/aoc_*.ex`, `lib/mix/`) are committed and pushed straight to `main`, without asking. During the event, push nothing to `main` from 04:45 UTC until that day's run has finished.
+- **Other changes** (README, docs, deleting files): ask first; docs go through a pull request.
+- **Reports** stay local in `logs/` (gitignored). After the event, a year review may go in `writeups/YEAR/`: `README.md` with SVG diagrams (what GitHub renders) and a self-contained `review.html` to download. No puzzle text, inputs or answers.
+- **Speed** from the unlock to the second star is what matters most.
+- **Risk:** larger runner changes during the event are fine if they are verified. Check the licence of anything copied in.
+- **Agents:** Claude only. Scheduling is the Claude desktop app's scheduled tasks (see `automation/README.md`), one run a day; re-run a day with Run now.
+
 ## Resources
 
 - [Elixir docs](https://hexdocs.pm/elixir/)
