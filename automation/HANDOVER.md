@@ -29,7 +29,8 @@ the schedule now lives in the app as scheduled tasks. `run_day.sh`,
 - Two scheduled tasks in the Claude app, both in Auto mode:
   `aoc-daily-solve` (starts 05:56, December 1 to 25; the 08:56 and 17:56
   retries were dropped on 2026-12-03, since every one found the day done)
-  and `aoc-rehearsal-2024-7` (manual).
+  and `aoc-rehearsal` (manual; it was called `aoc-rehearsal-2024-7`).
+  Both were deleted after the 2026 event; recreate them from `app_tasks/`.
 - Rehearsals in a throwaway worktree, with nothing posted, committed or
   pushed. See `logs/dryrun/` for their reports.
 - The real run, December 1 to 3: both stars every day with no wrong

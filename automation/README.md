@@ -40,13 +40,13 @@ That cap holds across the scheduled runs, because `submissions/` persists.
 
 ## Scheduling in the Claude app
 
-The Mac runs the Claude desktop app, which must stay open. Two tasks live
+The Mac runs the Claude desktop app, which must stay open. During the event two tasks live
 under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
 
 | Task | Schedule | What it does |
 |---|---|---|
 | `aoc-daily-solve` | cron `43 5 1-12 12 *` | The daily run. The app adds a fixed delay of about 13 minutes to this task, so it starts at 05:56 |
-| `aoc-rehearsal-2024-7` | manual | A rehearsal on a solved day (edit YEAR and DAY in its prompt) |
+| `aoc-rehearsal` | manual | A rehearsal on a solved day (edit YEAR and DAY in its prompt) |
 
 - **Model:** the `model:` line in each task file selects the orchestrator
   (`claude-fable-5-2`). The solver's model and effort are set in
@@ -71,11 +71,13 @@ under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
 
 ## Between events
 
-The daily task is deleted after the last day; its prompt is kept in
+Both tasks are deleted after the last day; their prompts are kept in
 `automation/app_tasks/`. Before the next December 1:
 
-- Create `aoc-daily-solve` again from `app_tasks/aoc-daily-solve.md` (replace
-  REPO_PATH), and check its next run time in the app.
+- Create `aoc-daily-solve` and `aoc-rehearsal` again from
+  `app_tasks/aoc-daily-solve.md` and `app_tasks/aoc-rehearsal.md` (replace
+  REPO_PATH; the header comment in each file gives the schedule and model),
+  and check the daily task's next run time in the app.
 - Bump dependencies and run the runner tests.
 - Run a rehearsal, and one drill (DRILL = yes), on a solved day.
 - `mix aoc.submit` treats a reply containing "finished every puzzle" as
@@ -84,7 +86,7 @@ The daily task is deleted after the last day; its prompt is kept in
 
 ## Rehearsal
 
-Run `aoc-rehearsal-2024-7` from the app. It creates a throwaway worktree in
+Run `aoc-rehearsal` from the app. It creates a throwaway worktree in
 `logs/dryrun-wt` with a `.aoc_dry_run` file. While that file exists, the mix
 tasks hide the accepted answers, show part 2 only after part 1 is "accepted",
 and compare submissions with the accepted answers instead of posting them

@@ -1,10 +1,10 @@
 <!--
-Prompt of the Claude app scheduled task "aoc-rehearsal-2024-7" (manual, no schedule).
+Prompt of the Claude app scheduled task "aoc-rehearsal" (manual, no schedule).
 Task file header: `model: claude-fable-5-2`. Replace REPO_PATH with the checkout's absolute path.
 -->
 Rehearsal of the unattended Advent of Code run. Nobody is watching: do not ask questions and do not wait for input.
 
-- Day to rehearse: YEAR = 2025, DAY = 11 (it must be a day the account has already solved; edit these two numbers to rehearse another day). The task's id says 2024-7 for historical reasons; the numbers here are what count.
+- Day to rehearse: YEAR = 2025, DAY = 11 (it must be a day the account has already solved; edit these two numbers to rehearse another day).
 - DRILL = no (set to yes for a drill). A drill makes the solver ask for advice once, so the help path runs even on a day the solver finds easy.
 - MAIN = `REPO_PATH` (the real checkout; public GitHub repository).
 - WT = `REPO_PATH/logs/dryrun-wt` (throwaway worktree, created below).
