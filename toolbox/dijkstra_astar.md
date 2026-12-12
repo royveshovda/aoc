@@ -334,6 +334,26 @@ Part 1 of the same day (robots moved one at a time, no interaction) is plain
 min-cost assignment: BFS distance matrix, then bitmask DP over shelters
 (`n * 2^n`, fine up to ~20); 12! permutations is too many.
 
+## Shortest Path in a Recursive (Fractal) Grid: Port Tables per Level (2026 Day 12)
+
+A map built by substituting each tile with a k x k template of tiles, many
+times over (19^9 rooms of 19x19 cells, ~6e12 cells a side), then shortest path
+edge to edge. Never build it. Reduce every block (a mundane room, or room X
+expanded L times) to its **ports** (open cells on its outer edge that reach
+another port) and a table of inside-the-block distances between them. A level-L
+block is Dijkstra over the ports of its k x k level-(L-1) sub-blocks: internal
+edges from the sub-block tables, cost 1 between facing doors of neighbours,
+started from each new port. Memoise per `{room, level}`. Exact by induction:
+every path between sub-blocks crosses at ports, and leaving a block and coming
+back is covered one level up.
+
+Check the port count first: in the real input each template opened only at
+the middle of each side, so every block had at most 4 ports (about 0.3 s). The
+example opened at several positions per side and still ran all nine levels
+in under a second, so the same code serves both. Ports are `{side, offset}`
+with the offset in cells (`i * sub_size + o`), so equal offsets on facing
+sides are the doors that touch.
+
 ## Key Points
 - **Dijkstra**: Guarantees shortest path in weighted graphs (non-negative weights)
 - **A***: Faster than Dijkstra when good heuristic available
