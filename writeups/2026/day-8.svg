@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Each step copies earlier letters in reverse, so any position can be traced back to the seed in a few hops, even at position 10 to the 14th"><title>Each step copies earlier letters in reverse, so any position can be traced back to the seed in a few hops, even at position 10 to the 14th</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="220" rx="8" fill="#ffffff"/>
+<defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="sm mid dim"><text x="26" y="46">0</text><text x="48" y="46">1</text><text x="70" y="46">2</text><text x="92" y="46">3</text><text x="114" y="46">4</text><text x="136" y="46">5</text><text x="158" y="46">6</text><text x="180" y="46">7</text><text x="202" y="46">8</text><text x="224" y="46">9</text><text x="246" y="46">10</text><text x="268" y="46">11</text><text x="290" y="46">12</text><text x="312" y="46">13</text></g>
+<g class="cell2"><rect class="mut" x="15" y="52" width="88" height="26"/><rect x="103" y="52" width="22" height="26"/><rect x="125" y="52" width="44" height="26"/><rect x="169" y="52" width="66" height="26"/><rect x="235" y="52" width="88" height="26"/></g>
+<rect class="ln accs" x="279" y="52" width="22" height="26" style="stroke-width:2.5"/>
+<g class="mid b"><text x="26" y="70">a</text><text x="48" y="70">b</text><text x="70" y="70">c</text><text x="92" y="70">d</text><text x="114" y="70">a</text><text x="136" y="70">c</text><text x="158" y="70">b</text><text x="180" y="70">a</text><text x="202" y="70">d</text><text x="224" y="70">c</text><text x="246" y="70">b</text><text x="268" y="70">c</text><text x="290" y="70">a</text><text x="312" y="70">d</text></g>
+<g class="sm mid"><text x="59" y="96">seed</text><text x="114" y="96">1</text><text x="147" y="96">2</text><text x="202" y="96">3</text><text x="279" y="96">4</text></g>
+<path class="ln accs" d="M290 80 Q202 150 114 80" marker-end="url(#a8)"/>
+<path class="ln accs" d="M114 80 Q70 124 26 80" marker-end="url(#a8)"/>
+<text class="sm acct mid" x="202" y="132">step 4 copied position 4</text>
+<text class="sm acct mid" x="70" y="118">which copied 0</text>
+<text x="10" y="170">Step k appends k letters starting at letter k,</text>
+<text x="10" y="188">reversed. Each new letter copies an older one.</text>
+<text class="h" x="380" y="20">Solution</text>
+<text x="380" y="44">Hops from position 10¹⁴ back to the seed</text>
+<g class="acc"><rect x="380" y="56" width="300" height="18"/><rect x="380" y="80" width="160" height="18"/><rect x="380" y="104" width="90" height="18"/><rect x="380" y="128" width="54" height="18"/><rect x="380" y="152" width="36" height="18"/><rect x="380" y="176" width="13" height="18"/></g>
+<g class="sm inv"><text x="388" y="70">10¹⁴</text><text x="388" y="94">≈ 3·10⁷</text></g>
+<g class="sm"><text x="478" y="118">≈ 1.5·10⁴</text><text x="442" y="142">≈ 350</text><text x="424" y="166">≈ 50</text><text x="400" y="190">inside the seed</text></g>
+<text x="380" y="212">Bar length = number of digits</text>
+</svg>

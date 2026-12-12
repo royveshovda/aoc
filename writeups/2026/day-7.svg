@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Named points refer to each other in a cycle; written as linear equations and reduced, the target point is fixed even though other names are not"><title>Named points refer to each other in a cycle; written as linear equations and reduced, the target point is fixed even though other names are not</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="240" rx="8" fill="#ffffff"/>
+<defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<line class="ln dash" x1="120" y1="80" x2="280" y2="80"/>
+<line class="ln" x1="54" y1="80" x2="104" y2="80" marker-end="url(#a7)"/>
+<path class="ln accs" d="M210 94 Q240 130 270 94" marker-end="url(#a7)"/>
+<line class="ln" x1="280" y1="96" x2="280" y2="144" marker-end="url(#a7)"/>
+<line class="ln dash dim" x1="76" y1="170" x2="134" y2="170" marker-end="url(#a7)"/>
+<g class="node"><circle cx="40" cy="80" r="14"/><circle cx="120" cy="80" r="14"/><circle class="acc" cx="200" cy="80" r="14"/><circle class="acc" cx="280" cy="80" r="14"/><circle cx="280" cy="160" r="14"/><circle class="dim" cx="60" cy="170" r="14"/><circle class="dim" cx="150" cy="170" r="14"/></g>
+<g class="mid b"><text x="40" y="85">A</text><text x="120" y="85">B</text><text class="inv" x="200" y="85">M</text><text class="inv" x="280" y="85">C</text><text x="280" y="165">X</text><text class="dim" x="60" y="175">Q</text><text class="dim" x="150" y="175">P</text></g>
+<g class="sm"><text class="mid" x="40" y="56">at 2</text><text class="mid" x="80" y="72">+3</text><text class="mid" x="200" y="58">midpoint of B, C</text><text class="mid acct" x="240" y="134">+2</text><text x="290" y="124">+1</text><text class="mid dim" x="105" y="196">+4, never pinned</text></g>
+<text x="10" y="214">M needs C and C needs M:</text><text x="10" y="232">following definitions stalls.</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="sm mid b"><text x="391" y="44">A</text><text x="413" y="44">B</text><text x="435" y="44">M</text><text x="457" y="44">C</text><text x="479" y="44">X</text><text x="501" y="44">P</text><text x="523" y="44">Q</text><text x="557" y="44">=</text></g>
+<g class="mat"><rect x="380" y="50" width="154" height="132"/><rect x="542" y="50" width="30" height="132"/></g>
+<g class="sm mid">
+<text x="391" y="66">1</text><text x="557" y="66">2</text>
+<text x="391" y="88">−1</text><text x="413" y="88">1</text><text x="557" y="88">3</text>
+<text x="413" y="110">−1</text><text x="435" y="110">2</text><text x="457" y="110">−1</text><text x="557" y="110">0</text>
+<text x="435" y="132">−1</text><text x="457" y="132">1</text><text x="557" y="132">2</text>
+<text x="457" y="154">−1</text><text x="479" y="154">1</text><text x="557" y="154">1</text>
+<text x="501" y="176">1</text><text x="523" y="176">−1</text><text x="557" y="176">4</text></g>
+<line class="ln" x1="580" y1="116" x2="604" y2="116" marker-end="url(#a7)"/>
+<g><text x="612" y="66">A = 2</text><text x="612" y="88">B = 5</text><text x="612" y="110">M = 7</text><text x="612" y="132">C = 9</text><text class="acct b" x="612" y="154">X = 10 ✓</text><text class="dim" x="612" y="176">P − Q = 4</text></g>
+<text x="380" y="210">One equation per statement and axis;</text>
+<text x="380" y="228">elimination fixes X, though P, Q stay free.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" role="img" aria-label="Waypoints repeat in six colours; moving to the next waypoint of a colour costs between 1 and 6 steps; part 2 always picks the colour that is furthest away"><title>Waypoints repeat in six colours; moving to the next waypoint of a colour costs between 1 and 6 steps; part 2 always picks the colour that is furthest away</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="236" rx="8" fill="#ffffff"/>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="wp">
+<circle cx="20" cy="90" r="9" style="fill:#e53935"/><circle cx="47" cy="90" r="9" style="fill:#fb8c00"/><circle cx="74" cy="90" r="9" style="fill:#fdd835"/><circle cx="101" cy="90" r="9" style="fill:#43a047"/><circle cx="128" cy="90" r="9" style="fill:#1e88e5"/><circle cx="155" cy="90" r="9" style="fill:#8e24aa"/>
+<circle cx="182" cy="90" r="9" style="fill:#e53935"/><circle cx="209" cy="90" r="9" style="fill:#fb8c00"/><circle cx="236" cy="90" r="9" style="fill:#fdd835"/><circle cx="263" cy="90" r="9" style="fill:#43a047"/><circle cx="290" cy="90" r="9" style="fill:#1e88e5"/><circle cx="317" cy="90" r="9" style="fill:#8e24aa"/>
+</g>
+<g class="mid sm"><text x="20" y="116">r</text><text x="47" y="116">o</text><text x="74" y="116">y</text><text x="101" y="116">g</text><text x="128" y="116">b</text><text x="155" y="116">v</text><text x="182" y="116">r</text><text x="209" y="116">o</text><text x="236" y="116">y</text><text x="263" y="116">g</text><text x="290" y="116">b</text><text x="317" y="116">v</text></g>
+<path class="ln accs" d="M20 78 Q74 30 128 78" marker-end="url(#a2)"/><path class="ln accs" d="M128 78 Q141 58 155 78" marker-end="url(#a2)"/><path class="ln accs" d="M155 78 Q182 50 209 78" marker-end="url(#a2)"/>
+<g class="mid acct"><text x="74" y="46">4</text><text x="141" y="58">1</text><text x="182" y="54">2</text></g>
+<text x="10" y="150">The program "b v o" from red: 4 + 1 + 2 = 7.</text>
+<text x="10" y="170">The same colour again costs a full lap: 6.</text>
+<text x="10" y="190">Part 2 reorders the program greedily.</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="wp"><circle cx="545" cy="48" r="13" style="fill:#e53935"/><circle cx="605" cy="83" r="13" style="fill:#fb8c00"/><circle cx="605" cy="153" r="13" style="fill:#fdd835"/><circle cx="545" cy="188" r="13" style="fill:#43a047"/><circle cx="485" cy="153" r="13" style="fill:#1e88e5"/><circle cx="485" cy="83" r="13" style="fill:#8e24aa"/></g>
+<text class="mid" x="545" y="114">from red,</text><text class="mid" x="545" y="132">steps to each</text>
+<g class="b"><text x="566" y="44">6 (red)</text><text x="626" y="88">1</text><text x="626" y="158">2</text><text x="566" y="200">3</text><text class="end" x="464" y="158">4</text><text class="end" x="464" y="88">5</text></g>
+<text x="380" y="210">furthest first:</text><text x="380" y="228">red, violet, blue, green, yellow, orange</text>
+</svg>

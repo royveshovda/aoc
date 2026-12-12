@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img" aria-label="A list of IDs becomes a bar chart of counts; the three tallest bars answer part 1 and the three shortest answer part 2"><title>A list of IDs becomes a bar chart of counts; the three tallest bars answer part 1 and the three shortest answer part 2</title><style>
+svg{color:#0b1f4b;font:13px "Red Hat Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+text{fill:#0b1f4b}
+.h{font-weight:700;font-size:15px}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.b{font-weight:700}.sm{font-size:12px}
+.acct,.acct text{fill:#d10f58}
+.inv,text.inv{fill:#fff}
+.dim{opacity:.45}
+.ln{fill:none;stroke:#0b1f4b;stroke-width:1.6}
+.th,.th line{stroke-width:1}
+.dash,.dash line{stroke-dasharray:5 4}
+.accs{stroke:#d10f58}
+.acc,.acc rect{fill:#d10f58}
+.acc2 line{stroke:#d10f58}
+.op{opacity:.75}
+.mut{fill:#dde3ef}
+.chip rect,.key rect,.node rect,.cell2 rect{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.2}
+.cell2 rect.mut{fill:#dde3ef}
+.cell2 rect.accs{stroke:#d10f58}
+.cell rect{stroke:#ffffff;stroke-width:2}
+.node circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+.node circle.acc{fill:#d10f58;stroke:#d10f58}
+.node circle.dim{opacity:.45}
+.dots circle{fill:#0b1f4b;opacity:.35}
+.tree circle{fill:#0b1f4b}
+.ring{fill:none;stroke:#d10f58;stroke-width:2.5}
+.wp circle{stroke:#ffffff;stroke-width:2}
+.disp{fill:#0b1f4b}
+.lcd{fill:#ffffff;font-weight:700;font-size:22px;letter-spacing:2px}
+.mat rect,.grid rect{fill:none;stroke:#0b1f4b;stroke-width:1.4}
+.wall{fill:#0b1f4b}
+.shel{fill:none;stroke:#0b1f4b;stroke-width:2}
+.ghost{fill:none;stroke:#d10f58;stroke-dasharray:3 3}
+.pipe line{stroke:#0b1f4b;stroke-width:5;stroke-linecap:round}
+.loop,.loop polyline{fill:none;stroke:#d10f58;stroke-width:4;stroke-linejoin:round}
+.port circle{fill:#ffffff;stroke:#0b1f4b;stroke-width:1.4}
+</style><rect width="720" height="210" rx="8" fill="#ffffff"/>
+<text class="h" x="10" y="20">Problem</text>
+<g class="chip">
+<rect x="10" y="44" width="46" height="26" rx="4"/><rect x="66" y="44" width="46" height="26" rx="4"/><rect x="122" y="44" width="46" height="26" rx="4"/><rect x="178" y="44" width="46" height="26" rx="4"/><rect x="234" y="44" width="46" height="26" rx="4"/><rect x="290" y="44" width="46" height="26" rx="4"/>
+<rect x="10" y="80" width="46" height="26" rx="4"/><rect x="66" y="80" width="46" height="26" rx="4"/><rect x="122" y="80" width="46" height="26" rx="4"/><rect x="178" y="80" width="46" height="26" rx="4"/><rect x="234" y="80" width="46" height="26" rx="4"/><rect x="290" y="80" width="46" height="26" rx="4"/>
+</g>
+<g class="mid">
+<text x="33" y="62">412</text><text x="89" y="62">107</text><text x="145" y="62">233</text><text x="201" y="62">412</text><text x="257" y="62">590</text><text x="313" y="62">107</text>
+<text x="33" y="98">412</text><text x="89" y="98">318</text><text x="145" y="98">233</text><text x="201" y="98">412</text><text x="257" y="98">107</text><text x="313" y="98">776</text>
+</g>
+<text x="10" y="140">A long list of IDs, many repeated.</text>
+<text x="10" y="160">Part 1: multiply the three most common.</text>
+<text x="10" y="180">Part 2: multiply the three least common.</text>
+<text class="h" x="380" y="20">Solution</text>
+<line class="ln" x1="375" y1="170" x2="700" y2="170"/>
+<rect class="acc" x="385" y="50" width="34" height="120"/><rect class="acc" x="435" y="80" width="34" height="90"/><rect class="acc" x="485" y="110" width="34" height="60"/>
+<rect class="mut" x="535" y="140" width="34" height="30"/><rect class="mut" x="585" y="140" width="34" height="30"/><rect class="mut" x="635" y="140" width="34" height="30"/>
+<g class="mid"><text x="402" y="44">4</text><text x="452" y="74">3</text><text x="502" y="104">2</text><text x="552" y="134">1</text><text x="602" y="134">1</text><text x="652" y="134">1</text>
+<text x="402" y="188">412</text><text x="452" y="188">107</text><text x="502" y="188">233</text><text x="552" y="188">590</text><text x="602" y="188">318</text><text x="652" y="188">776</text></g>
+<text class="acct" x="535" y="62">top three: part 1</text>
+<text x="535" y="82">bottom three: part 2</text>
+</svg>
