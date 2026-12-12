@@ -45,7 +45,7 @@ under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
 
 | Task | Schedule | What it does |
 |---|---|---|
-| `aoc-daily-solve` | cron `43 5 1-25 12 *` | The daily run. The app adds a fixed delay of about 13 minutes to this task, so it starts at 05:56 |
+| `aoc-daily-solve` | cron `43 5 1-12 12 *` | The daily run. The app adds a fixed delay of about 13 minutes to this task, so it starts at 05:56 |
 | `aoc-rehearsal-2024-7` | manual | A rehearsal on a solved day (edit YEAR and DAY in its prompt) |
 
 - **Model:** the `model:` line in each task file selects the orchestrator
@@ -63,10 +63,24 @@ under **Scheduled** in the app (files in `~/.claude/scheduled-tasks/`):
 - **Start time:** check the task's next run in the app after any change to
   its schedule. If the delay changes, adjust the cron minute so that the run
   starts three to four minutes before 06:00.
-- **Days without a puzzle:** the schedule covers December 1 to 25. On a day
-  with no puzzle the run stops after one status check.
+- **Days without a puzzle:** the schedule covers December 1 to 12 (12 puzzles
+  a year since 2025). On a day with no puzzle the run stops after one status
+  check.
 - **Signals:** the pull request `YEAR day N`, and the run under Scheduled in
   the app, whose final message is the report.
+
+## Between events
+
+The daily task is deleted after the last day; its prompt is kept in
+`automation/app_tasks/`. Before the next December 1:
+
+- Create `aoc-daily-solve` again from `app_tasks/aoc-daily-solve.md` (replace
+  REPO_PATH), and check its next run time in the app.
+- Bump dependencies and run the runner tests.
+- Run a rehearsal, and one drill (DRILL = yes), on a solved day.
+- `mix aoc.submit` treats a reply containing "finished every puzzle" as
+  correct. That phrase came from the solver's quote of the final-day reply on
+  2026 day 12, not from a saved page; check it against the real reply then.
 
 ## Rehearsal
 
