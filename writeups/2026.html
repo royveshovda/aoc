@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent of Code 2026 review</title>
+<meta name="claude:search" content="A review of the twelve Advent of Code 2026 puzzles solved in Elixir by an unattended runner. Each day has a two-panel diagram of the problem and the solution and a note on the algorithm to learn. A timeline chart and a table give the time to each star, to the pull request, and each part's runtime.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e6eaf5);--acc:light-dark(#d10f58,#ff4f8e);--mute:light-dark(#dde3ef,#22305c);--soft:light-dark(#f2f4f9,#0c1736);--line:light-dark(#c3cbdd,#34437a);--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);max-width:18em}
+h2{font-size:clamp(26px,3.4vw,36px);margin:.15em 0 .2em}
+h3{font-size:18px;margin:1.1em 0 .3em}
+p{margin:.4em 0;max-width:68ch}
+a{color:inherit}
+code{font-size:.92em;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
+.hero{background:var(--band);color:#fff}
+.hero .lede{font-size:18px;max-width:62ch;opacity:.92;margin-top:.8em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 28px;margin-block:28px}
+.figs b{display:block;font:700 clamp(30px,4vw,44px)/1 "Red Hat Display",sans-serif}
+.figs b.hot{color:#ff6b9f}
+.figs span{font-size:14px;opacity:.85}
+.chart{margin-top:8px}
+.tl{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.tl a{text-decoration:none;opacity:.9}
+.tl span{text-align:end;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:16px;background:rgba(255,255,255,.07);border-radius:3px}
+.trk i{position:absolute;top:0;bottom:0;left:0}
+.s1{background:#fff}.s2{background:#ff4f8e}.s3{background:rgba(255,255,255,.28)}
+.axis{position:relative;height:20px;margin-left:calc(4.2em + 10px);margin-right:calc(3.2em + 10px);font-size:13px;opacity:.75}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.key{font-size:14px;opacity:.85;margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 5px 0 12px}
+.key i:first-child{margin-left:0}
+nav{position:relative;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .scroll{display:flex;gap:18px;padding:12px max(5vw,16px);max-width:none;white-space:nowrap}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.timing{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px}
+td:nth-child(n+3),th:nth-child(n+3){text-align:end}
+.note{font-size:14px;opacity:.8;margin-top:12px;max-width:80ch}
+.day:nth-of-type(even){background:var(--soft)}
+.num{font-weight:700;color:var(--acc);margin:0}
+.tm{font-size:14px;opacity:.8;font-variant-numeric:tabular-nums}
+figure{margin:22px auto 8px}
+.scroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:620px;height:auto;color:var(--ink);font:13px "Red Hat Text",sans-serif}
+figcaption{font-size:14px;opacity:.8;margin-top:6px}
+svg text{fill:currentColor}
+svg .h{font:700 15px "Red Hat Display",sans-serif}
+svg .mid{text-anchor:middle}svg .end{text-anchor:end}
+svg .b{font-weight:700}svg .sm{font-size:12px}
+svg .acct,svg .acct text{fill:var(--acc)}
+svg .inv,svg text.inv{fill:#fff}
+svg .dim{opacity:.45}
+svg .ln{fill:none;stroke:currentColor;stroke-width:1.6}
+svg .th,svg .th line{stroke-width:1}
+svg .dash,svg .dash line{stroke-dasharray:5 4}
+svg .accs{stroke:var(--acc)}
+svg .acc,svg .acc rect{fill:var(--acc)}
+svg .acc2 line{stroke:var(--acc)}
+svg .op{opacity:.75}
+svg .mut{fill:var(--mute)}
+svg .chip rect,svg .key rect,svg .node rect,svg .cell2 rect{fill:var(--bg);stroke:currentColor;stroke-width:1.2}
+svg .cell2 rect.mut{fill:var(--mute)}
+svg .cell2 rect.accs{stroke:var(--acc)}
+svg .cell rect{stroke:var(--bg);stroke-width:2}
+svg .node circle{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+svg .node circle.acc{fill:var(--acc);stroke:var(--acc)}
+svg .node circle.dim{opacity:.45}
+svg .dots circle{fill:currentColor;opacity:.35}
+svg .tree circle{fill:currentColor}
+svg .ring{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .wp circle{stroke:var(--bg);stroke-width:2}
+svg .disp{fill:var(--ink)}
+svg .lcd{fill:var(--bg);font:700 22px "Red Hat Display",sans-serif;letter-spacing:2px}
+svg .mat rect,svg .grid rect{fill:none;stroke:currentColor;stroke-width:1.4}
+svg .wall{fill:currentColor}
+svg .shel{fill:none;stroke:currentColor;stroke-width:2}
+svg .ghost{fill:none;stroke:var(--acc);stroke-dasharray:3 3}
+svg .pipe line{stroke:currentColor;stroke-width:5;stroke-linecap:round}
+svg .loop,svg .loop polyline{fill:none;stroke:var(--acc);stroke-width:4;stroke-linejoin:round}
+svg .port circle{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:12px 40px;align-items:start}
+.learn{background:var(--band);color:#fff;padding:4px 22px 16px;border-radius:6px;margin-top:14px}
+.learn h3{color:#ff8fb6}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.notes ul{padding-left:1.2em;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band hero">
+<h1>Advent of Code 2026: all 24 stars, no wrong answers</h1>
+<p class="lede">An unattended Claude runner solved all twelve puzzles in Elixir. It got a median first star 0:27 and second star 1:03 after the 06:00 unlock, and opened each solution's pull request a median 3:06 after it. Days 11 and 12 were the slow ones. On day 11 the first two ideas blew up exponentially, and day 12's map was far too large to build.</p>
+<div class="figs"><div><b>24/24</b><span>stars, 12 days</span></div><div><b>0</b><span>wrong submissions</span></div><div><b>1:03</b><span>median to both stars</span></div><div><b class="hot">3:14</b><span>slowest, day 11</span></div></div>
+<div class="chart" role="img" aria-label="Timeline per day from unlock to first star, second star and pull request">
+<div class="tl"><a href="#day-1">Day 1</a><div class="trk"><i class="s1" style="width:4.26%"></i><i class="s2" style="left:4.26%;width:2.22%"></i><i class="s3" style="left:6.48%;width:27.22%"></i></div><span>0:35</span></div><div class="tl"><a href="#day-2">Day 2</a><div class="trk"><i class="s1" style="width:7.41%"></i><i class="s2" style="left:7.41%;width:3.89%"></i><i class="s3" style="left:11.30%;width:80.74%"></i></div><span>1:01</span></div><div class="tl"><a href="#day-3">Day 3</a><div class="trk"><i class="s1" style="width:5.00%"></i><i class="s2" style="left:5.00%;width:5.37%"></i><i class="s3" style="left:10.37%;width:16.11%"></i></div><span>0:56</span></div><div class="tl"><a href="#day-4">Day 4</a><div class="trk"><i class="s1" style="width:7.59%"></i><i class="s2" style="left:7.59%;width:4.44%"></i><i class="s3" style="left:12.04%;width:23.33%"></i></div><span>1:05</span></div><div class="tl"><a href="#day-5">Day 5</a><div class="trk"><i class="s1" style="width:3.89%"></i><i class="s2" style="left:3.89%;width:2.96%"></i><i class="s3" style="left:6.85%;width:18.70%"></i></div><span>0:37</span></div><div class="tl"><a href="#day-6">Day 6</a><div class="trk"><i class="s1" style="width:6.85%"></i><i class="s2" style="left:6.85%;width:3.70%"></i><i class="s3" style="left:10.56%;width:17.78%"></i></div><span>0:57</span></div><div class="tl"><a href="#day-7">Day 7</a><div class="trk"><i class="s1" style="width:3.15%"></i><i class="s2" style="left:3.15%;width:16.85%"></i><i class="s3" style="left:20.00%;width:23.89%"></i></div><span>1:48</span></div><div class="tl"><a href="#day-8">Day 8</a><div class="trk"><i class="s1" style="width:6.48%"></i><i class="s2" style="left:6.48%;width:3.89%"></i><i class="s3" style="left:10.37%;width:26.48%"></i></div><span>0:56</span></div><div class="tl"><a href="#day-9">Day 9</a><div class="trk"><i class="s1" style="width:5.00%"></i><i class="s2" style="left:5.00%;width:10.00%"></i><i class="s3" style="left:15.00%;width:12.22%"></i></div><span>1:21</span></div><div class="tl"><a href="#day-10">Day 10</a><div class="trk"><i class="s1" style="width:5.19%"></i><i class="s2" style="left:5.19%;width:11.30%"></i><i class="s3" style="left:16.48%;width:15.19%"></i></div><span>1:29</span></div><div class="tl"><a href="#day-11">Day 11</a><div class="trk"><i class="s1" style="width:2.96%"></i><i class="s2" style="left:2.96%;width:32.96%"></i><i class="s3" style="left:35.93%;width:13.52%"></i></div><span>3:14</span></div><div class="tl"><a href="#day-12">Day 12</a><div class="trk"><i class="s1" style="width:29.07%"></i><i class="s2" style="left:29.07%;width:1.48%"></i><i class="s3" style="left:30.56%;width:32.04%"></i></div><span>2:45</span></div>
+<div class="axis"><span style="left:0.00%">0 min</span><span style="left:11.11%">1 min</span><span style="left:22.22%">2 min</span><span style="left:33.33%">3 min</span><span style="left:44.44%">4 min</span><span style="left:55.56%">5 min</span><span style="left:66.67%">6 min</span><span style="left:77.78%">7 min</span><span style="left:88.89%">8 min</span><span style="left:100.00%">9 min</span></div>
+</div>
+<p class="key"><i class="s1"></i>unlock to first star <i class="s2"></i>to second star <i class="s3"></i>to pull request opened. The number on the right is the time to both stars.</p>
+</header>
+<nav><div class="scroll"><a href="#timings">Timings</a><a href="#day-1">Day 1</a><a href="#day-2">Day 2</a><a href="#day-3">Day 3</a><a href="#day-4">Day 4</a><a href="#day-5">Day 5</a><a href="#day-6">Day 6</a><a href="#day-7">Day 7</a><a href="#day-8">Day 8</a><a href="#day-9">Day 9</a><a href="#day-10">Day 10</a><a href="#day-11">Day 11</a><a href="#day-12">Day 12</a><a href="#notes">Notes</a></div></nav>
+<section class="band timing" id="timings">
+<h2>Timings per day</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Puzzle</th><th>Part 1 solved</th><th>Part 2 solved</th><th>Pull request</th><th>Part 1 runtime</th><th>Part 2 runtime</th></tr></thead><tbody><tr><td><a href="#day-1">1</a></td><td>Dusty Shed</td><td>0:23</td><td>0:35</td><td>3:02</td><td>0.52 ms</td><td>0.49 ms</td></tr><tr><td><a href="#day-2">2</a></td><td>Fulminating Farmland</td><td>0:40</td><td>1:01</td><td>8:17</td><td>0.16 ms</td><td>0.28 ms</td></tr><tr><td><a href="#day-3">3</a></td><td>Foggy Forest</td><td>0:27</td><td>0:56</td><td>2:23</td><td>1.5 ms</td><td>74 ms</td></tr><tr><td><a href="#day-4">4</a></td><td>Perilous Pier</td><td>0:41</td><td>1:05</td><td>3:11</td><td>3.4 ms</td><td>51 ms</td></tr><tr><td><a href="#day-5">5</a></td><td>Rhythmic Factory</td><td>0:21</td><td>0:37</td><td>2:18</td><td>0.05 ms</td><td>13 ms</td></tr><tr><td><a href="#day-6">6</a></td><td>Obscured Airfield</td><td>0:37</td><td>0:57</td><td>2:33</td><td>4.9 ms</td><td>3.8 ms</td></tr><tr><td><a href="#day-7">7</a></td><td>Lava Flows</td><td>0:17</td><td>1:48</td><td>3:57</td><td>1.9 ms</td><td>43 ms</td></tr><tr><td><a href="#day-8">8</a></td><td>Word Pass</td><td>0:35</td><td>0:56</td><td>3:19</td><td>0.01 ms</td><td>0.01 ms</td></tr><tr><td><a href="#day-9">9</a></td><td>Peaceful Parlor</td><td>0:27</td><td>1:21</td><td>2:27</td><td>122 ms</td><td>170 ms</td></tr><tr><td><a href="#day-10">10</a></td><td>Icy Expanse</td><td>0:28</td><td>1:29</td><td>2:51</td><td>3.7 ms</td><td>2.75 s</td></tr><tr><td><a href="#day-11">11</a></td><td>Sprawling Warehouse</td><td>0:16</td><td>3:14</td><td>4:27</td><td>0.46 ms</td><td>6.2 ms</td></tr><tr><td><a href="#day-12">12</a></td><td>Unfathomable Workshop</td><td>2:37</td><td>2:45</td><td>5:38</td><td>447 ms</td><td>none (final-day star)</td></tr></tbody></table></div>
+<p class="note">Solve and delivery times are minutes:seconds after the 06:00 CET unlock (05:00 UTC). They include fetching the puzzle (about 2 s), solving, testing and the guarded submission. Delivery is when the pull request opened. Runtimes were measured afterwards on the runner's Mac: real input, warm VM, best of five in-process runs (one for anything over 3 s). They leave out the 0.5–2 s it takes to start <code>mix run</code>. Day 2's late pull request came from <code>mix</code> commands stalling while another project's server ran; the runner now runs no <code>mix</code> command of its own while the solver works.</p>
+</section>
+<section class="band day" id="day-1">
+<header><p class="num">Day 1 · Dusty Shed</p><h2>Count, sort, take three</h2><p class="tm">★ 0:23 · ★★ 0:35 · pull request 3:02 · runtime 0.52 ms / 0.49 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 210" role="img" aria-label="A list of IDs becomes a bar chart of counts; the three tallest bars answer part 1 and the three shortest answer part 2">
+<text class="h" x="10" y="20">Problem</text>
+<g class="chip">
+<rect x="10" y="44" width="46" height="26" rx="4"/><rect x="66" y="44" width="46" height="26" rx="4"/><rect x="122" y="44" width="46" height="26" rx="4"/><rect x="178" y="44" width="46" height="26" rx="4"/><rect x="234" y="44" width="46" height="26" rx="4"/><rect x="290" y="44" width="46" height="26" rx="4"/>
+<rect x="10" y="80" width="46" height="26" rx="4"/><rect x="66" y="80" width="46" height="26" rx="4"/><rect x="122" y="80" width="46" height="26" rx="4"/><rect x="178" y="80" width="46" height="26" rx="4"/><rect x="234" y="80" width="46" height="26" rx="4"/><rect x="290" y="80" width="46" height="26" rx="4"/>
+</g>
+<g class="mid">
+<text x="33" y="62">412</text><text x="89" y="62">107</text><text x="145" y="62">233</text><text x="201" y="62">412</text><text x="257" y="62">590</text><text x="313" y="62">107</text>
+<text x="33" y="98">412</text><text x="89" y="98">318</text><text x="145" y="98">233</text><text x="201" y="98">412</text><text x="257" y="98">107</text><text x="313" y="98">776</text>
+</g>
+<text x="10" y="140">A long list of IDs, many repeated.</text>
+<text x="10" y="160">Part 1: multiply the three most common.</text>
+<text x="10" y="180">Part 2: multiply the three least common.</text>
+<text class="h" x="380" y="20">Solution</text>
+<line class="ln" x1="375" y1="170" x2="700" y2="170"/>
+<rect class="acc" x="385" y="50" width="34" height="120"/><rect class="acc" x="435" y="80" width="34" height="90"/><rect class="acc" x="485" y="110" width="34" height="60"/>
+<rect class="mut" x="535" y="140" width="34" height="30"/><rect class="mut" x="585" y="140" width="34" height="30"/><rect class="mut" x="635" y="140" width="34" height="30"/>
+<g class="mid"><text x="402" y="44">4</text><text x="452" y="74">3</text><text x="502" y="104">2</text><text x="552" y="134">1</text><text x="602" y="134">1</text><text x="652" y="134">1</text>
+<text x="402" y="188">412</text><text x="452" y="188">107</text><text x="502" y="188">233</text><text x="552" y="188">590</text><text x="602" y="188">318</text><text x="652" y="188">776</text></g>
+<text class="acct" x="535" y="62">top three: part 1</text>
+<text x="535" y="82">bottom three: part 2</text>
+</svg><figcaption>Count each ID once, sort by count, and read the answer off either end. Made-up IDs.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A list of about two thousand three-digit IDs. Part 1 wants the product of the three IDs that occur most often, part 2 the three that occur least often.</p>
+<h3>The solution</h3><p><code>Enum.frequencies/1</code> turns the list into a map of ID to count. Sort that by count, take three, multiply. The one trap is a tie at third place, which would make the answer ambiguous; the code raises if it happens, and the real input has none.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Frequency counting.</b> A hash map from item to count answers "how often", "most common" and "unique" questions in one pass. Sorting the distinct items costs O(k log k) for k distinct values.</p><p>Reach for it whenever a puzzle says "most", "least" or "how many times".</p></aside></div>
+</section>
+
+<section class="band day" id="day-2">
+<header><p class="num">Day 2 · Fulminating Farmland</p><h2>Distances on a colour wheel</h2><p class="tm">★ 0:40 · ★★ 1:01 · pull request 8:17 · runtime 0.16 ms / 0.28 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 236" role="img" aria-label="Waypoints repeat in six colours; moving to the next waypoint of a colour costs between 1 and 6 steps; part 2 always picks the colour that is furthest away">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="wp">
+<circle cx="20" cy="90" r="9" style="fill:#e53935"/><circle cx="47" cy="90" r="9" style="fill:#fb8c00"/><circle cx="74" cy="90" r="9" style="fill:#fdd835"/><circle cx="101" cy="90" r="9" style="fill:#43a047"/><circle cx="128" cy="90" r="9" style="fill:#1e88e5"/><circle cx="155" cy="90" r="9" style="fill:#8e24aa"/>
+<circle cx="182" cy="90" r="9" style="fill:#e53935"/><circle cx="209" cy="90" r="9" style="fill:#fb8c00"/><circle cx="236" cy="90" r="9" style="fill:#fdd835"/><circle cx="263" cy="90" r="9" style="fill:#43a047"/><circle cx="290" cy="90" r="9" style="fill:#1e88e5"/><circle cx="317" cy="90" r="9" style="fill:#8e24aa"/>
+</g>
+<g class="mid sm"><text x="20" y="116">r</text><text x="47" y="116">o</text><text x="74" y="116">y</text><text x="101" y="116">g</text><text x="128" y="116">b</text><text x="155" y="116">v</text><text x="182" y="116">r</text><text x="209" y="116">o</text><text x="236" y="116">y</text><text x="263" y="116">g</text><text x="290" y="116">b</text><text x="317" y="116">v</text></g>
+<path class="ln accs" d="M20 78 Q74 30 128 78" marker-end="url(#a2)"/><path class="ln accs" d="M128 78 Q141 58 155 78" marker-end="url(#a2)"/><path class="ln accs" d="M155 78 Q182 50 209 78" marker-end="url(#a2)"/>
+<g class="mid acct"><text x="74" y="46">4</text><text x="141" y="58">1</text><text x="182" y="54">2</text></g>
+<text x="10" y="150">The program "b v o" from red: 4 + 1 + 2 = 7.</text>
+<text x="10" y="170">The same colour again costs a full lap: 6.</text>
+<text x="10" y="190">Part 2 reorders the program greedily.</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="wp"><circle cx="545" cy="48" r="13" style="fill:#e53935"/><circle cx="605" cy="83" r="13" style="fill:#fb8c00"/><circle cx="605" cy="153" r="13" style="fill:#fdd835"/><circle cx="545" cy="188" r="13" style="fill:#43a047"/><circle cx="485" cy="153" r="13" style="fill:#1e88e5"/><circle cx="485" cy="83" r="13" style="fill:#8e24aa"/></g>
+<text class="mid" x="545" y="114">from red,</text><text class="mid" x="545" y="132">steps to each</text>
+<g class="b"><text x="566" y="44">6 (red)</text><text x="626" y="88">1</text><text x="626" y="158">2</text><text x="566" y="200">3</text><text class="end" x="464" y="158">4</text><text class="end" x="464" y="88">5</text></g>
+<text x="380" y="210">furthest first:</text><text x="380" y="228">red, violet, blue, green, yellow, orange</text>
+</svg><figcaption>Distance from colour c to colour t is ((t − c − 1) mod 6) + 1. The greedy order from any colour is the same rotation of the wheel. Made-up program.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>Waypoints repeat in six colours. Each letter of a program sends a robot forward to the next waypoint of that colour. Part 1 sums the distance of the program as given. Part 2 rebuilds the program greedily, always taking the remaining colour that moves the robot furthest, and sums that.</p>
+<h3>The solution</h3><p>Map colours to 0–5. The step cost is a single modular expression, so part 1 is one pass. For part 2, "furthest" from colour c is always c itself, then c−1, c−2 and so on, so the greedy needs only a count of each colour left: six checks per step, no search.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Modular distance and greedy with counts.</b> On a cycle of length m, the forward distance is ((t − c − 1) mod m) + 1 when staying put is not allowed. When a greedy choice only depends on how many of each kind remain, keep a count per kind instead of a list.</p><p>Cost: O(n) for both parts.</p></aside></div>
+</section>
+
+<section class="band day" id="day-3">
+<header><p class="num">Day 3 · Foggy Forest</p><h2>Squares from pairs of trees</h2><p class="tm">★ 0:27 · ★★ 0:56 · pull request 2:23 · runtime 1.54 ms / 74.2 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 260" role="img" aria-label="Trees on a grid form squares; turning the vector between two trees by 90 degrees gives the other two corners to check">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="dots"><circle cx="30" cy="45" r="2"/><circle cx="54" cy="45" r="2"/><circle cx="78" cy="45" r="2"/><circle cx="102" cy="45" r="2"/><circle cx="126" cy="45" r="2"/><circle cx="150" cy="45" r="2"/><circle cx="174" cy="45" r="2"/>
+<circle cx="30" cy="69" r="2"/><circle cx="102" cy="69" r="2"/><circle cx="126" cy="69" r="2"/><circle cx="150" cy="69" r="2"/><circle cx="174" cy="69" r="2"/>
+<circle cx="30" cy="93" r="2"/><circle cx="54" cy="93" r="2"/><circle cx="78" cy="93" r="2"/><circle cx="102" cy="93" r="2"/><circle cx="150" cy="93" r="2"/><circle cx="174" cy="93" r="2"/>
+<circle cx="30" cy="117" r="2"/><circle cx="102" cy="117" r="2"/><circle cx="126" cy="117" r="2"/><circle cx="150" cy="117" r="2"/>
+<circle cx="54" cy="141" r="2"/><circle cx="78" cy="141" r="2"/><circle cx="102" cy="141" r="2"/><circle cx="126" cy="141" r="2"/><circle cx="174" cy="141" r="2"/>
+<circle cx="54" cy="165" r="2"/><circle cx="78" cy="165" r="2"/><circle cx="102" cy="165" r="2"/><circle cx="126" cy="165" r="2"/><circle cx="150" cy="165" r="2"/>
+<circle cx="30" cy="189" r="2"/><circle cx="54" cy="189" r="2"/><circle cx="78" cy="189" r="2"/><circle cx="102" cy="189" r="2"/><circle cx="126" cy="189" r="2"/><circle cx="150" cy="189" r="2"/></g>
+<rect class="ln" x="54" y="69" width="48" height="48"/>
+<polygon class="ln accs" points="126,93 174,117 150,165 102,141"/>
+<g class="tree"><circle cx="54" cy="69" r="6"/><circle cx="102" cy="69" r="6"/><circle cx="54" cy="117" r="6"/><circle cx="102" cy="117" r="6"/><circle cx="126" cy="93" r="6"/><circle cx="174" cy="117" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="102" cy="141" r="6"/><circle cx="30" cy="165" r="6"/><circle cx="150" cy="45" r="6"/><circle cx="78" cy="189" r="6"/><circle cx="174" cy="189" r="6"/></g>
+<text x="200" y="80">Part 1: squares</text><text x="200" y="98">along the grid</text>
+<text class="acct" x="200" y="140">Part 2: squares</text><text class="acct" x="200" y="158">at any angle</text>
+<text x="10" y="225">Count the squares with a tree on every corner.</text>
+<text class="h" x="380" y="20">Solution</text>
+<polygon class="ln dash" points="420,160 500,130 530,210 450,240"/>
+<polygon class="ln accs" points="420,160 500,130 470,50 390,80"/>
+<line class="ln" x1="420" y1="160" x2="500" y2="130" marker-end="url(#a3)" style="stroke-width:2.5"/>
+<line class="ln accs" x1="420" y1="160" x2="390" y2="80" marker-end="url(#a3)"/>
+<g class="tree"><circle cx="420" cy="160" r="6"/><circle cx="500" cy="130" r="6"/></g>
+<circle class="ring" cx="390" cy="80" r="8"/><circle class="ring" cx="470" cy="50" r="8"/>
+<text x="404" y="180">a</text><text x="508" y="150">b</text><text x="388" y="126">r</text><text x="456" y="138">v</text>
+<text x="560" y="60">v = b − a</text>
+<text x="560" y="80">r = v turned 90°</text>
+<text class="acct" x="560" y="100">trees at a+r, b+r?</text>
+<text x="560" y="120">also a−r, b−r</text>
+<text x="560" y="140">(dashed side)</text>
+<text x="560" y="170">every square has 4</text>
+<text x="560" y="188">edges, so divide</text>
+<text x="560" y="206">the count by 4</text>
+</svg><figcaption>An edge and a side fix a square. Turning (dx, dy) by 90° gives (−dy, dx). Made-up trees.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A map of about 1300 trees. Part 1 counts squares aligned with the grid whose four corners are trees. Part 2 counts squares at any rotation.</p>
+<h3>The solution</h3><p>Part 1 pairs trees in the same row and looks for the two trees the same distance below. Part 2 takes every pair of trees as one edge, turns the edge vector by 90° and checks whether both remaining corners are trees, on both sides of the edge. Each square is seen once from each of its four edges, so the total is divided by four. Under a million pairs, each with two set lookups.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Enumerate the smallest thing that fixes the answer.</b> Four corners are too many to try; one edge plus a side is enough. Rotation by 90° on a grid is just (dx, dy) → (−dy, dx), with no trigonometry.</p><p>Cost: O(n²) set lookups. Counting each shape several times and dividing is often simpler than finding it once.</p></aside></div>
+</section>
+
+<section class="band day" id="day-4">
+<header><p class="num">Day 4 · Perilous Pier</p><h2>Shortest repeating pattern with gaps</h2><p class="tm">★ 0:41 · ★★ 1:05 · pull request 3:11 · runtime 3.41 ms / 51.1 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 200" role="img" aria-label="A barcode with unreadable cells is wrapped into p columns; the smallest p where every column agrees is the answer">
+<text class="h" x="10" y="20">Problem</text>
+<g class="cell"><rect x="10" y="50" width="28" height="36" style="fill:#e53935"/><rect x="40" y="50" width="28" height="36" style="fill:#43a047"/><rect class="mut" x="70" y="50" width="28" height="36"/><rect x="100" y="50" width="28" height="36" style="fill:#e53935"/><rect class="mut" x="130" y="50" width="28" height="36"/><rect x="160" y="50" width="28" height="36" style="fill:#1e88e5"/><rect x="190" y="50" width="28" height="36" style="fill:#e53935"/><rect x="220" y="50" width="28" height="36" style="fill:#43a047"/><rect class="mut" x="250" y="50" width="28" height="36"/><rect x="280" y="50" width="28" height="36" style="fill:#e53935"/></g>
+<g class="mid b"><text x="84" y="73">?</text><text x="144" y="73">?</text><text x="264" y="73">?</text></g>
+<text x="10" y="116">A short colour list is printed again and again,</text>
+<text x="10" y="134">cut at the barcode's length. Some cells are</text>
+<text x="10" y="152">unreadable. What is the shortest list that fits?</text>
+<text class="h" x="380" y="20">Solution</text>
+<text class="b" x="380" y="44">p = 2</text>
+<g class="cell sm"><rect x="380" y="52" width="22" height="22" style="fill:#e53935"/><rect x="404" y="52" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="380" y="76" width="22" height="22"/><rect x="404" y="76" width="22" height="22" style="fill:#e53935"/><rect class="mut" x="380" y="100" width="22" height="22"/><rect x="404" y="100" width="22" height="22" style="fill:#1e88e5"/><rect x="380" y="124" width="22" height="22" style="fill:#e53935"/><rect x="404" y="124" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="380" y="148" width="22" height="22"/><rect x="404" y="148" width="22" height="22" style="fill:#e53935"/></g>
+<rect class="ln accs" x="401" y="49" width="28" height="124" style="stroke-width:2.5"/>
+<text class="acct b" x="410" y="190">✗</text>
+<text class="b" x="470" y="44">p = 3</text>
+<g class="cell sm"><rect x="470" y="52" width="22" height="22" style="fill:#e53935"/><rect x="494" y="52" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="518" y="52" width="22" height="22"/><rect x="470" y="76" width="22" height="22" style="fill:#e53935"/><rect class="mut" x="494" y="76" width="22" height="22"/><rect x="518" y="76" width="22" height="22" style="fill:#1e88e5"/><rect x="470" y="100" width="22" height="22" style="fill:#e53935"/><rect x="494" y="100" width="22" height="22" style="fill:#43a047"/><rect class="mut" x="518" y="100" width="22" height="22"/><rect x="470" y="124" width="22" height="22" style="fill:#e53935"/></g>
+<text class="b" x="497" y="168">✓</text>
+<text x="556" y="60">Wrap the barcode</text><text x="556" y="78">into p columns.</text>
+<text x="556" y="106">p = 2: one column has</text><text x="556" y="124">green, red and blue.</text>
+<text class="acct" x="556" y="152">p = 3: every column</text><text class="acct" x="556" y="170">agrees, so the list</text><text class="acct" x="556" y="188">is red, green, blue.</text>
+</svg><figcaption>A period p fits when, within each column i mod p, all known cells agree. Made-up barcode.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>Each line is a damaged barcode of colour letters with unreadable cells. A printer repeats a short list until the barcode is full. Part 1 sums the shortest list for every line. Part 2 joins all lines into one barcode of about 20 000 cells.</p>
+<h3>The solution</h3><p>Try p = 1, 2, 3 … and, for each, walk the known cells, remembering the first colour seen in each column i mod p. Stop at the first disagreement. Wrong periods fail within a few cells, so even the long barcode is quick.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Period finding with wildcards.</b> Without unknown cells, the prefix function of KMP gives the period in O(n). Wildcards break that trick, so test candidate periods by residue classes with an early exit.</p><p>Worst case O(n²), in practice near O(answer × a few cells).</p></aside></div>
+</section>
+
+<section class="band day" id="day-5">
+<header><p class="num">Day 5 · Rhythmic Factory</p><h2>Every value a keypad can reach</h2><p class="tm">★ 0:21 · ★★ 0:37 · pull request 2:18 · runtime 0.05 ms / 13.4 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 230" role="img" aria-label="Keypad buttons change a number on a four-digit display; a breadth-first search visits every reachable value once">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="key"><rect x="10" y="40" width="100" height="32" rx="6"/><rect x="120" y="40" width="100" height="32" rx="6"/><rect x="230" y="40" width="100" height="32" rx="6"/><rect x="10" y="82" width="100" height="32" rx="6"/><rect x="120" y="82" width="100" height="32" rx="6"/><rect x="230" y="82" width="100" height="32" rx="6"/></g>
+<g class="mid"><text x="60" y="61">append 5</text><text x="170" y="61">× 3</text><text x="280" y="61">÷ 2</text><text x="60" y="103">swap 5 → 1</text><text x="170" y="103">to octal</text><text x="280" y="103">backspace</text></g>
+<rect class="disp" x="10" y="132" width="150" height="40" rx="4"/>
+<text class="lcd mid" x="85" y="160">1 5 1 5</text>
+<text x="176" y="150">The display holds</text><text x="176" y="168">four digits at most.</text>
+<text x="10" y="204">Start at 0: which values can be reached?</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="sm mid"><text x="400" y="40">step 0</text><text x="470" y="40">step 1</text><text x="540" y="40">step 2</text><text x="625" y="40">step 3</text></g>
+<g class="ln th"><line x1="417" y1="61" x2="450" y2="61" marker-end="url(#a5)"/><line x1="490" y1="61" x2="518" y2="61" marker-end="url(#a5)"/><line x1="490" y1="61" x2="518" y2="89" marker-end="url(#a5)"/><line x1="560" y1="61" x2="600" y2="61" marker-end="url(#a5)"/><line x1="560" y1="61" x2="600" y2="89" marker-end="url(#a5)"/><line x1="560" y1="89" x2="600" y2="117" marker-end="url(#a5)"/><line x1="560" y1="89" x2="600" y2="145" marker-end="url(#a5)"/><line x1="560" y1="89" x2="600" y2="173" marker-end="url(#a5)"/></g>
+<g class="node"><rect x="383" y="50" width="34" height="22" rx="4"/><rect x="452" y="50" width="38" height="22" rx="4"/><rect x="520" y="50" width="40" height="22" rx="4"/><rect x="520" y="78" width="40" height="22" rx="4"/><rect x="602" y="50" width="46" height="22" rx="4"/><rect x="602" y="78" width="46" height="22" rx="4"/><rect x="602" y="106" width="46" height="22" rx="4"/><rect x="602" y="134" width="46" height="22" rx="4"/><rect x="602" y="162" width="46" height="22" rx="4"/></g>
+<g class="mid"><text x="400" y="66">0</text><text x="471" y="66">5</text><text x="540" y="66">55</text><text x="540" y="94">15</text><text x="625" y="66">555</text><text x="625" y="94">165</text><text x="625" y="122">155</text><text x="625" y="150">45</text><text x="625" y="178">1</text></g>
+<text x="380" y="206">Keep a "seen" set: old values add nothing.</text>
+<text class="acct" x="380" y="224">Four digits cap it at 10 000 values.</text>
+</svg><figcaption>Breadth-first search to closure. Only three of the buttons (append 5, × 3, backspace) are drawn in the search. Made-up buttons.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A row of keypad buttons, each changing the number on a small display: append digits, multiply, divide, swap one digit for another, convert to octal, backspace. Part 1 sums every value reachable in at most three presses. Part 2 allows any number of presses, but a press that would overflow four digits does nothing.</p>
+<h3>The solution</h3><p>Part 1 is three layers of a breadth-first search. In part 2 the four-digit cap leaves at most 10 000 states, so search from 0 until a layer adds nothing new, and sum the seen set. An overflowing press leaves the value as it was, so it never adds a state.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Breadth-first search to closure.</b> When a state space is small and finite, "everything reachable" is a BFS with a seen set: at most states × moves steps. Look for the cap that makes it finite.</p><p>Cost: O(10 000 × buttons) here.</p></aside></div>
+</section>
+
+<section class="band day" id="day-6">
+<header><p class="num">Day 6 · Obscured Airfield</p><h2>Rebuild a grid from its neighbour list</h2><p class="tm">★ 0:37 · ★★ 0:57 · pull request 2:33 · runtime 4.87 ms / 3.76 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 240" role="img" aria-label="A shuffled neighbour list hides a grid; corners have two neighbours, and distances from two corners give every node's coordinates">
+<text class="h" x="10" y="20">Problem</text>
+<g class="ln th"><line x1="60" y1="70" x2="250" y2="180"/><line x1="250" y1="180" x2="180" y2="60"/><line x1="300" y1="90" x2="110" y2="150"/><line x1="110" y1="150" x2="240" y2="115"/><line x1="40" y1="195" x2="170" y2="200"/><line x1="170" y1="200" x2="310" y2="200"/><line x1="60" y1="70" x2="300" y2="90"/><line x1="300" y1="90" x2="40" y2="195"/><line x1="250" y1="180" x2="110" y2="150"/><line x1="110" y1="150" x2="170" y2="200"/><line x1="180" y1="60" x2="240" y2="115"/><line x1="240" y1="115" x2="310" y2="200"/></g>
+<g class="node"><circle class="acc" cx="60" cy="70" r="14"/><circle cx="250" cy="180" r="14"/><circle class="acc" cx="180" cy="60" r="14"/><circle cx="300" cy="90" r="14"/><circle cx="110" cy="150" r="14"/><circle cx="240" cy="115" r="14"/><circle class="acc" cx="40" cy="195" r="14"/><circle cx="170" cy="200" r="14"/><circle class="acc" cx="310" cy="200" r="14"/></g>
+<g class="mid sm"><text class="inv" x="60" y="75">17</text><text x="250" y="185">4</text><text class="inv" x="180" y="65">29</text><text x="300" y="95">8</text><text x="110" y="155">23</text><text x="240" y="120">11</text><text class="inv" x="40" y="200">35</text><text x="170" y="205">2</text><text class="inv" x="310" y="205">14</text></g>
+<text x="10" y="232">Only corners have exactly two neighbours.</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="ln th"><line x1="410" y1="60" x2="530" y2="60"/><line x1="410" y1="120" x2="530" y2="120"/><line x1="410" y1="180" x2="530" y2="180"/><line x1="410" y1="60" x2="410" y2="180"/><line x1="470" y1="60" x2="470" y2="180"/><line x1="530" y1="60" x2="530" y2="180"/></g>
+<g class="node"><circle class="acc" cx="410" cy="60" r="16"/><circle cx="470" cy="60" r="16"/><circle class="acc" cx="530" cy="60" r="16"/><circle cx="410" cy="120" r="16"/><circle cx="470" cy="120" r="16"/><circle cx="530" cy="120" r="16"/><circle class="acc" cx="410" cy="180" r="16"/><circle cx="470" cy="180" r="16"/><circle class="acc" cx="530" cy="180" r="16"/></g>
+<g class="mid sm"><text class="inv" x="410" y="65">17</text><text x="470" y="65">4</text><text class="inv" x="530" y="65">29</text><text x="410" y="125">8</text><text x="470" y="125">23</text><text x="530" y="125">11</text><text class="inv" x="410" y="185">35</text><text x="470" y="185">2</text><text class="inv" x="530" y="185">14</text>
+<text x="410" y="96">0,2</text><text x="470" y="96">1,1</text><text x="530" y="96">2,0</text><text x="410" y="156">1,3</text><text x="470" y="156">2,2</text><text x="530" y="156">3,1</text><text x="410" y="216">2,4</text><text x="470" y="216">3,3</text><text x="530" y="216">4,2</text></g>
+<text x="565" y="60">d₁ from corner 17</text><text x="565" y="78">d₂ from corner 29</text>
+<text x="565" y="106">d₁ = x + y</text><text x="565" y="124">d₂ = (n−1−x) + y</text>
+<text class="acct" x="565" y="152">x = (d₁−d₂+n−1)/2</text><text class="acct" x="565" y="170">y = (d₁+d₂−n+1)/2</text>
+<text x="565" y="198">Centre: the node at</text><text x="565" y="216">((n−1)/2, (n−1)/2)</text>
+</svg><figcaption>The labels under each node are the BFS distances d₁, d₂ from two adjacent corners. Made-up IDs on a 3 × 3 grid.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A square grid of lights, given only as a shuffled list of which IDs are neighbours. Part 1 asks for the ID in the exact centre. Part 2 pins three IDs to target coordinates and asks where another ID ends up once the grid is turned or flipped to match.</p>
+<h3>The solution</h3><p>Corners are the only nodes with two neighbours. BFS from one corner gives x + y for every node; BFS from an adjacent corner gives (n − 1 − x) + y. Two equations, two unknowns: every node's coordinates follow. For part 2, try the eight rotations and reflections of a square and keep the one that puts all three anchors in place.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>BFS distances as coordinates.</b> On a grid graph, the graph distance from a corner is the Manhattan distance, so two BFS runs recover positions. <b>The dihedral group:</b> a square has exactly 8 symmetries (4 rotations × optional mirror), small enough to try them all.</p><p>Cost: two BFS runs, O(nodes).</p></aside></div>
+</section>
+<section class="band day" id="day-7">
+<header><p class="num">Day 7 · Lava Flows</p><h2>When definitions loop, solve the equations</h2><p class="tm">★ 0:17 · ★★ 1:48 · pull request 3:57 · runtime 1.91 ms / 43.3 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 240" role="img" aria-label="Named points refer to each other in a cycle; written as linear equations and reduced, the target point is fixed even though other names are not">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<line class="ln dash" x1="120" y1="80" x2="280" y2="80"/>
+<line class="ln" x1="54" y1="80" x2="104" y2="80" marker-end="url(#a7)"/>
+<path class="ln accs" d="M210 94 Q240 130 270 94" marker-end="url(#a7)"/>
+<line class="ln" x1="280" y1="96" x2="280" y2="144" marker-end="url(#a7)"/>
+<line class="ln dash dim" x1="76" y1="170" x2="134" y2="170" marker-end="url(#a7)"/>
+<g class="node"><circle cx="40" cy="80" r="14"/><circle cx="120" cy="80" r="14"/><circle class="acc" cx="200" cy="80" r="14"/><circle class="acc" cx="280" cy="80" r="14"/><circle cx="280" cy="160" r="14"/><circle class="dim" cx="60" cy="170" r="14"/><circle class="dim" cx="150" cy="170" r="14"/></g>
+<g class="mid b"><text x="40" y="85">A</text><text x="120" y="85">B</text><text class="inv" x="200" y="85">M</text><text class="inv" x="280" y="85">C</text><text x="280" y="165">X</text><text class="dim" x="60" y="175">Q</text><text class="dim" x="150" y="175">P</text></g>
+<g class="sm"><text class="mid" x="40" y="56">at 2</text><text class="mid" x="80" y="72">+3</text><text class="mid" x="200" y="58">midpoint of B, C</text><text class="mid acct" x="240" y="134">+2</text><text x="290" y="124">+1</text><text class="mid dim" x="105" y="196">+4, never pinned</text></g>
+<text x="10" y="214">M needs C and C needs M:</text><text x="10" y="232">following definitions stalls.</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="sm mid b"><text x="391" y="44">A</text><text x="413" y="44">B</text><text x="435" y="44">M</text><text x="457" y="44">C</text><text x="479" y="44">X</text><text x="501" y="44">P</text><text x="523" y="44">Q</text><text x="557" y="44">=</text></g>
+<g class="mat"><rect x="380" y="50" width="154" height="132"/><rect x="542" y="50" width="30" height="132"/></g>
+<g class="sm mid">
+<text x="391" y="66">1</text><text x="557" y="66">2</text>
+<text x="391" y="88">−1</text><text x="413" y="88">1</text><text x="557" y="88">3</text>
+<text x="413" y="110">−1</text><text x="435" y="110">2</text><text x="457" y="110">−1</text><text x="557" y="110">0</text>
+<text x="435" y="132">−1</text><text x="457" y="132">1</text><text x="557" y="132">2</text>
+<text x="457" y="154">−1</text><text x="479" y="154">1</text><text x="557" y="154">1</text>
+<text x="501" y="176">1</text><text x="523" y="176">−1</text><text x="557" y="176">4</text></g>
+<line class="ln" x1="580" y1="116" x2="604" y2="116" marker-end="url(#a7)"/>
+<g><text x="612" y="66">A = 2</text><text x="612" y="88">B = 5</text><text x="612" y="110">M = 7</text><text x="612" y="132">C = 9</text><text class="acct b" x="612" y="154">X = 10 ✓</text><text class="dim" x="612" y="176">P − Q = 4</text></g>
+<text x="380" y="210">One equation per statement and axis;</text>
+<text x="380" y="228">elimination fixes X, though P, Q stay free.</text>
+</svg><figcaption>Each statement is a linear equation; elimination with exact fractions fixes the target. Made-up names and numbers, x axis only.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>About 800 statements place named points: absolute ("at x, y"), relative ("dx, dy from another point") or as the midpoint of two others. Part 1 resolves one point by following definitions. Part 2's target cannot be reached that way: it depends on a name that is never defined, some names are defined twice, and the statements form cycles.</p>
+<h3>The solution</h3><p>Write every statement as a linear equation per axis and run Gauss–Jordan elimination with exact fractions, keeping each pivot row fully reduced. The system as a whole is underdetermined, but the target's row ends up with only the target in it, so its value is fixed. Propagating "any equation with one unknown" in every direction found only a third of the points and missed the target.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Gauss–Jordan elimination.</b> When constraints refer to each other in cycles, stop resolving and solve the system. Use exact rationals (AocKit's <code>Q</code>) so no rounding creeps in, and sparse rows (maps) for hundreds of unknowns. A variable is determined when its reduced row contains no free variable.</p><p>Cost: about equations × pivots row operations.</p></aside></div>
+</section>
+
+<section class="band day" id="day-8">
+<header><p class="num">Day 8 · Word Pass</p><h2>Trace letters back instead of building the string</h2><p class="tm">★ 0:35 · ★★ 0:56 · pull request 3:19 · runtime 0.01 ms / 0.01 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 220" role="img" aria-label="Each step copies earlier letters in reverse, so any position can be traced back to the seed in a few hops, even at position 10 to the 14th">
+<defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="sm mid dim"><text x="26" y="46">0</text><text x="48" y="46">1</text><text x="70" y="46">2</text><text x="92" y="46">3</text><text x="114" y="46">4</text><text x="136" y="46">5</text><text x="158" y="46">6</text><text x="180" y="46">7</text><text x="202" y="46">8</text><text x="224" y="46">9</text><text x="246" y="46">10</text><text x="268" y="46">11</text><text x="290" y="46">12</text><text x="312" y="46">13</text></g>
+<g class="cell2"><rect class="mut" x="15" y="52" width="88" height="26"/><rect x="103" y="52" width="22" height="26"/><rect x="125" y="52" width="44" height="26"/><rect x="169" y="52" width="66" height="26"/><rect x="235" y="52" width="88" height="26"/></g>
+<rect class="ln accs" x="279" y="52" width="22" height="26" style="stroke-width:2.5"/>
+<g class="mid b"><text x="26" y="70">a</text><text x="48" y="70">b</text><text x="70" y="70">c</text><text x="92" y="70">d</text><text x="114" y="70">a</text><text x="136" y="70">c</text><text x="158" y="70">b</text><text x="180" y="70">a</text><text x="202" y="70">d</text><text x="224" y="70">c</text><text x="246" y="70">b</text><text x="268" y="70">c</text><text x="290" y="70">a</text><text x="312" y="70">d</text></g>
+<g class="sm mid"><text x="59" y="96">seed</text><text x="114" y="96">1</text><text x="147" y="96">2</text><text x="202" y="96">3</text><text x="279" y="96">4</text></g>
+<path class="ln accs" d="M290 80 Q202 150 114 80" marker-end="url(#a8)"/>
+<path class="ln accs" d="M114 80 Q70 124 26 80" marker-end="url(#a8)"/>
+<text class="sm acct mid" x="202" y="132">step 4 copied position 4</text>
+<text class="sm acct mid" x="70" y="118">which copied 0</text>
+<text x="10" y="170">Step k appends k letters starting at letter k,</text>
+<text x="10" y="188">reversed. Each new letter copies an older one.</text>
+<text class="h" x="380" y="20">Solution</text>
+<text x="380" y="44">Hops from position 10¹⁴ back to the seed</text>
+<g class="acc"><rect x="380" y="56" width="300" height="18"/><rect x="380" y="80" width="160" height="18"/><rect x="380" y="104" width="90" height="18"/><rect x="380" y="128" width="54" height="18"/><rect x="380" y="152" width="36" height="18"/><rect x="380" y="176" width="13" height="18"/></g>
+<g class="sm inv"><text x="388" y="70">10¹⁴</text><text x="388" y="94">≈ 3·10⁷</text></g>
+<g class="sm"><text x="478" y="118">≈ 1.5·10⁴</text><text x="442" y="142">≈ 350</text><text x="424" y="166">≈ 50</text><text x="400" y="190">inside the seed</text></g>
+<text x="380" y="212">Bar length = number of digits</text>
+</svg><figcaption>After k steps the string is n + k(k+1)/2 long, so an integer square root finds the step that wrote any position; a position near k²/2 hops to below 2k. Made-up four-letter seed.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A short seed string grows step by step: step k appends k letters, copied in reverse from earlier in the string. Part 1 reads a 16-letter password from around position 1700. Part 2 moves the start by 10¹⁴, far beyond any string you could build.</p>
+<h3>The solution</h3><p>Never build the string. For a position, find the step that wrote it with an integer square root, compute which earlier position it copied, and repeat until the position falls inside the seed. Each hop shrinks a position of about k²/2 to under 2k, so even 10¹⁴ needs only a handful of hops. The solver wrote it this way from the start, expecting a huge part 2, so part 2 was a one-line change.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Implicit sequences: trace back, don't build.</b> When every new element is a copy of an older one, a position can be resolved by following copies backwards. Triangular numbers and an integer square root locate the block.</p><p>Cost: O(log log position) hops per letter.</p></aside></div>
+</section>
+
+<section class="band day" id="day-9">
+<header><p class="num">Day 9 · Peaceful Parlor</p><h2>Constraint propagation on pipes</h2><p class="tm">★ 0:27 · ★★ 1:21 · pull request 2:27 · runtime 122 ms / 170 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 266" role="img" aria-label="An unknown pipe cell keeps only the shapes its neighbours agree with; in part 2 every cell has exactly two loop edges, which forces most of the single loop">
+<text class="h" x="10" y="20">Problem</text>
+<g class="cell2"><rect x="80" y="90" width="40" height="40"/><rect x="40" y="90" width="40" height="40"/><rect x="120" y="90" width="40" height="40"/><rect x="80" y="130" width="40" height="40"/></g>
+<rect class="wall" x="80" y="50" width="40" height="40"/>
+<text class="mid b acct" x="100" y="116">?</text>
+<g class="pipe"><line x1="40" y1="110" x2="80" y2="110"/><line x1="140" y1="90" x2="140" y2="130"/><line x1="100" y1="130" x2="100" y2="170"/></g>
+<text class="sm" x="10" y="232">west pipe reaches in, north is a wall,</text>
+<text class="sm" x="10" y="248">east pipe does not, south pipe reaches in</text>
+<g class="cell2"><rect x="190" y="50" width="36" height="36"/><rect x="240" y="50" width="36" height="36"/><rect x="290" y="50" width="36" height="36"/><rect x="190" y="110" width="36" height="36"/><rect class="accs" x="240" y="110" width="36" height="36" style="stroke-width:2.5"/><rect x="290" y="110" width="36" height="36"/></g>
+<g class="pipe dim"><line x1="208" y1="50" x2="208" y2="86"/><line x1="240" y1="68" x2="276" y2="68"/><line x1="308" y1="68" x2="326" y2="68"/><line x1="308" y1="68" x2="308" y2="86"/><line x1="208" y1="110" x2="208" y2="128"/><line x1="208" y1="128" x2="226" y2="128"/><line x1="308" y1="110" x2="308" y2="128"/><line x1="290" y1="128" x2="308" y2="128"/></g>
+<g class="pipe acc2"><line x1="240" y1="128" x2="258" y2="128"/><line x1="258" y1="128" x2="258" y2="146"/></g>
+<g class="sm mid"><text x="208" y="102">✗</text><text x="258" y="102">✗</text><text x="308" y="102">✗</text><text x="208" y="162">✗</text><text class="acct b" x="258" y="162">✓</text><text x="308" y="162">✗</text></g>
+<text class="sm" x="190" y="186">six shapes; only one</text><text class="sm" x="190" y="202">fits all four sides</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="loop"><polyline points="410,60 470,60 530,60 590,60 590,115 590,170 530,170 530,115 470,115 470,170 410,170 410,115 410,60"/></g>
+<g class="ln dash dim"><line x1="470" y1="60" x2="470" y2="115"/><line x1="530" y1="60" x2="530" y2="115"/><line x1="410" y1="115" x2="470" y2="115"/><line x1="530" y1="115" x2="590" y2="115"/><line x1="470" y1="170" x2="530" y2="170"/></g>
+<g class="node"><circle cx="410" cy="60" r="6"/><circle cx="470" cy="60" r="6"/><circle cx="530" cy="60" r="6"/><circle cx="590" cy="60" r="6"/><circle cx="410" cy="115" r="6"/><circle cx="470" cy="115" r="6"/><circle cx="530" cy="115" r="6"/><circle cx="590" cy="115" r="6"/><circle cx="410" cy="170" r="6"/><circle cx="470" cy="170" r="6"/><circle cx="530" cy="170" r="6"/><circle cx="590" cy="170" r="6"/></g>
+<text x="606" y="64">corner: two</text><text x="606" y="82">edges, both on</text>
+<text x="380" y="200">Each cell has exactly two loop edges (solid).</text><text x="380" y="218">Two on: its other edges go off (dashed).</text>
+<text x="380" y="236">No loop may close before using every cell.</text>
+<text x="380" y="254">When stuck, guess one edge and backtrack.</text>
+</svg><figcaption>Left: arc consistency picks the one shape that agrees with all four neighbours. Right: edge rules force a single loop through every cell. Made-up board.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A grid of pipe pieces (straights and bends), walls and damaged cells. Part 1 fills every damaged cell whose shape is forced and sums a weighted score. Part 2 adds a rule: all non-wall cells form one single closed loop, so every cell can be filled.</p>
+<h3>The solution</h3><p>Part 1 is arc consistency: each damaged cell starts with all six shapes, and a shape survives only if every neighbour still has a shape that agrees on the shared side. When a cell loses options, its neighbours are checked again. Part 2 is a Hamiltonian cycle, normally hard, but working on edges (on, off, unknown) with "exactly two per cell" and "no early loop" decides almost the whole board. A small backtracking search finishes it; immutable maps make undoing a guess free.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Constraint propagation with a worklist (AC-3)</b>, then <b>backtracking</b> on what is left. Propagate until nothing changes, guess one variable, propagate again. A union-find or endpoint map detects a loop closing too early.</p><p>Cost: near linear here, because propagation does almost all the work.</p></aside></div>
+</section>
+
+<section class="band day" id="day-10">
+<header><p class="num">Day 10 · Icy Expanse</p><h2>Many robots, one joystick</h2><p class="tm">★ 0:28 · ★★ 1:29 · pull request 2:51 · runtime 3.67 ms / 2751 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 254" role="img" aria-label="Each move goes to every robot at once; a distance map from the shelters gives an A* heuristic: the largest distance any robot still has to go">
+<defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<g class="grid"><rect x="20" y="60" width="96" height="72"/><rect x="160" y="60" width="96" height="72"/></g>
+<g class="ln th dim"><line x1="44" y1="60" x2="44" y2="132"/><line x1="68" y1="60" x2="68" y2="132"/><line x1="92" y1="60" x2="92" y2="132"/><line x1="20" y1="84" x2="116" y2="84"/><line x1="20" y1="108" x2="116" y2="108"/><line x1="184" y1="60" x2="184" y2="132"/><line x1="208" y1="60" x2="208" y2="132"/><line x1="232" y1="60" x2="232" y2="132"/><line x1="160" y1="84" x2="256" y2="84"/><line x1="160" y1="108" x2="256" y2="108"/></g>
+<rect class="wall" x="184" y="84" width="24" height="24"/>
+<rect class="shel" x="23" y="87" width="18" height="18"/><rect class="shel" x="163" y="63" width="18" height="18"/>
+<circle class="ghost" cx="104" cy="96" r="8"/><circle class="acc" cx="80" cy="96" r="8"/><circle class="acc" cx="220" cy="96" r="8"/>
+<line class="ln accs" x1="98" y1="96" x2="90" y2="96" marker-end="url(#a10)"/>
+<text class="b" x="120" y="48">←</text><text x="136" y="48">sent to both</text>
+<text class="sm" x="160" y="150">blocked: stays put</text>
+<text x="10" y="180">Square: shelter. Every robot must sit on one</text>
+<text x="10" y="198">at the same moment. Fewest moves?</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="grid"><rect x="380" y="60" width="96" height="72"/><rect x="510" y="60" width="96" height="72"/></g>
+<g class="ln th dim"><line x1="404" y1="60" x2="404" y2="132"/><line x1="428" y1="60" x2="428" y2="132"/><line x1="452" y1="60" x2="452" y2="132"/><line x1="380" y1="84" x2="476" y2="84"/><line x1="380" y1="108" x2="476" y2="108"/><line x1="534" y1="60" x2="534" y2="132"/><line x1="558" y1="60" x2="558" y2="132"/><line x1="582" y1="60" x2="582" y2="132"/><line x1="510" y1="84" x2="606" y2="84"/><line x1="510" y1="108" x2="606" y2="108"/></g>
+<rect class="wall" x="534" y="84" width="24" height="24"/>
+<circle class="ring" cx="464" cy="96" r="10"/><circle class="ring" cx="570" cy="96" r="10"/>
+<g class="sm mid">
+<text x="392" y="77">1</text><text x="416" y="77">2</text><text x="440" y="77">3</text><text x="464" y="77">4</text>
+<text class="acct b" x="392" y="101">0</text><text x="416" y="101">1</text><text x="440" y="101">2</text><text x="464" y="101">3</text>
+<text x="392" y="125">1</text><text x="416" y="125">2</text><text x="440" y="125">3</text><text x="464" y="125">4</text>
+<text class="acct b" x="522" y="77">0</text><text x="546" y="77">1</text><text x="570" y="77">2</text><text x="594" y="77">3</text>
+<text x="522" y="101">1</text><text x="570" y="101">3</text><text x="594" y="101">4</text>
+<text x="522" y="125">2</text><text x="546" y="125">3</text><text x="570" y="125">4</text><text x="594" y="125">5</text></g>
+<text x="625" y="80">distance to</text><text x="625" y="98">the nearest</text><text x="625" y="116">shelter</text>
+<text class="acct" x="380" y="166">h = max(3, 3) = 3</text>
+<text x="380" y="190">A* over the tuple of all robot positions.</text><text x="380" y="208">h never overestimates, so the first goal</text>
+<text x="380" y="226">popped is optimal; it skips almost all</text>
+<text x="380" y="244">of the 13¹² joint states.</text>
+</svg><figcaption>Left: a broadcast move; the blocked robot stays. Right: one BFS from all shelters gives each cell's distance; the heuristic is the largest distance among the robots. Made-up rooms.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>Five maze regions, each with several robots and as many shelters. Part 1 moves robots one at a time and wants the fewest total moves to shelter them all. Part 2 sends every move to all robots at once (a blocked robot stays put), and all of them must be on a shelter at the same time.</p>
+<h3>The solution</h3><p>Part 1: robots don't interact, so BFS gives a robot-to-shelter distance matrix, and a bitmask DP over used shelters finds the cheapest assignment (n·2ⁿ instead of n! orders). Part 2: the joint state is the tuple of all positions, up to about 13¹² states in one region. A* with "largest remaining distance of any robot" as the heuristic is admissible and tight enough to explore only a tiny part of it.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>A* with an admissible heuristic</b> on a product state space, and <b>assignment by bitmask DP</b>. A multi-source BFS from all goals gives a per-cell distance map, so the heuristic is a lookup per robot.</p><p>Cost: part 2 took 2.75 s, the slowest part of the year.</p></aside></div>
+</section>
+
+<section class="band day" id="day-11">
+<header><p class="num">Day 11 · Sprawling Warehouse</p><h2>Count inputs by pushing weights through the program</h2><p class="tm">★ 0:16 · ★★ 3:14 · pull request 4:27 · runtime 0.46 ms / 6.15 ms</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 252" role="img" aria-label="A guarded reflection folds negative values onto values that are already there; tracking a count per interval answers how many inputs reach a target">
+<defs><marker id="a11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="h" x="10" y="20">Problem</text>
+<text x="10" y="46">One step: if acc &lt; 0 then acc = 5 − acc</text>
+<line class="ln" x1="30" y1="150" x2="310" y2="150"/>
+<g class="ln th"><line x1="30" y1="145" x2="30" y2="155"/><line x1="100" y1="145" x2="100" y2="155"/><line x1="142" y1="145" x2="142" y2="155"/><line x1="212" y1="145" x2="212" y2="155"/><line x1="282" y1="145" x2="282" y2="155"/></g>
+<g class="sm mid"><text x="30" y="172">−8</text><text x="100" y="172">−3</text><text x="142" y="172">0</text><text x="212" y="172">5</text><text x="282" y="172">10</text></g>
+<path class="ln accs" d="M128 144 Q178 60 226 144" marker-end="url(#a11)"/>
+<path class="ln accs" d="M114 144 Q177 40 240 144" marker-end="url(#a11)"/>
+<path class="ln accs" d="M100 144 Q177 22 254 144" marker-end="url(#a11)"/>
+<g class="sm mid acct"><text x="128" y="134">−1</text><text x="226" y="134">6</text></g>
+<text x="10" y="204">Negative values fold onto 6, 7, 8 …,</text>
+<text x="10" y="222">where values already sit. How many</text><text x="10" y="240">start values end at a given target?</text>
+<text class="h" x="380" y="20">Solution</text>
+<text class="sm" x="380" y="46">before the step: count 1 everywhere</text>
+<rect class="mut" x="380" y="56" width="280" height="16"/>
+<text class="sm" x="380" y="100">after the step</text>
+<line class="ln" x1="380" y1="190" x2="660" y2="190"/>
+<rect class="mut" x="492" y="160" width="84" height="30"/>
+<rect class="acc" x="576" y="130" width="84" height="60"/>
+<g class="sm mid"><text x="436" y="182">0</text><text x="534" y="154">1</text><text class="acct b" x="618" y="124">2</text>
+<text x="380" y="208">−8</text><text x="492" y="208">0</text><text x="576" y="208">6</text><text x="660" y="208">12</text></g>
+<text x="380" y="228">Keep {lo, hi, count} pieces and</text><text x="380" y="244">add counts where they overlap.</text>
+</svg><figcaption>Every value at 6 or above now has two sources. About 150 weighted pieces describe the whole program; keeping pieces apart blows up exponentially. Made-up step.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A program of about 175 steps for a one-register machine. Each step adds a constant or reflects (acc = x − acc), and may be guarded by "only if acc &lt; y" or "only if acc &gt; y". Part 1 runs it from one value. Part 2 asks the reverse: how many integer start values, negatives included, end at a given target.</p>
+<h3>The solution</h3><p>Each branch of a step (shift, reflection, or no change when the guard fails) is one-to-one, but a guarded step as a whole is not: a moved value can land on one that stayed. So track, for every output value, how many inputs reach it. Start with count 1 on the whole line, split pieces at each guard, move the guarded half, and sweep to add counts where pieces overlap. The answer is the count on the piece holding the target.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Pushing a weighted step function through piecewise maps.</b> Track a measure (counts per interval), not the intervals themselves, and merge overlaps with a sweep line (+v at lo, −v at hi + 1).</p><p>This day took longest: two exponential attempts (separate intervals forward, a point set backward) came first. The advisor had this approach checked after 25 s, but the solver did not read it; the runner now reads advice after a timeout.</p></aside></div>
+</section>
+
+<section class="band day" id="day-12">
+<header><p class="num">Day 12 · Unfathomable Workshop</p><h2>Shortest path through a map that contains itself</h2><p class="tm">★ 2:37 · ★★ 2:45 · pull request 5:38 · runtime 447 ms / final-day star</p></header>
+<figure class="scroll"><svg viewBox="0 0 720 250" role="img" aria-label="Every room is a grid of rooms, nine levels deep; each room is reduced to its doors and a table of door-to-door distances, built level by level">
+<text class="h" x="10" y="20">Problem</text>
+<g class="ln th"><rect x="20" y="40" width="180" height="180"/><line x1="80" y1="40" x2="80" y2="220"/><line x1="140" y1="40" x2="140" y2="220"/><line x1="20" y1="100" x2="200" y2="100"/><line x1="20" y1="160" x2="200" y2="160"/>
+<line x1="100" y1="100" x2="100" y2="160"/><line x1="120" y1="100" x2="120" y2="160"/><line x1="80" y1="120" x2="140" y2="120"/><line x1="80" y1="140" x2="140" y2="140"/>
+<line x1="40" y1="40" x2="40" y2="100"/><line x1="60" y1="40" x2="60" y2="100"/><line x1="20" y1="60" x2="80" y2="60"/><line x1="20" y1="80" x2="80" y2="80"/>
+<line x1="106.7" y1="120" x2="106.7" y2="140"/><line x1="113.3" y1="120" x2="113.3" y2="140"/><line x1="100" y1="126.7" x2="120" y2="126.7"/><line x1="100" y1="133.3" x2="120" y2="133.3"/></g>
+<rect class="acc op" x="100" y="120" width="20" height="20"/>
+<text x="216" y="60">Every room is a</text><text x="216" y="78">grid of rooms,</text><text x="216" y="96">again and again:</text><text x="216" y="114">nine levels deep.</text>
+<text x="216" y="146">Trillions of cells</text><text x="216" y="164">across. Shortest</text><text x="216" y="182">path from the left</text><text x="216" y="200">edge to the right?</text>
+<text class="h" x="380" y="20">Solution</text>
+<g class="ln th"><rect x="390" y="50" width="150" height="150"/><line x1="440" y1="50" x2="440" y2="200"/><line x1="490" y1="50" x2="490" y2="200"/><line x1="390" y1="100" x2="540" y2="100"/><line x1="390" y1="150" x2="540" y2="150"/></g>
+<polyline class="loop" points="390,125 415,125 415,75 440,75 465,75 465,125 490,125 515,125 515,175 540,175"/>
+<g class="port"><circle cx="415" cy="50" r="4"/><circle cx="465" cy="50" r="4"/><circle cx="515" cy="50" r="4"/><circle cx="440" cy="75" r="4"/><circle cx="490" cy="75" r="4"/><circle cx="415" cy="100" r="4"/><circle cx="465" cy="100" r="4"/><circle cx="515" cy="100" r="4"/><circle cx="390" cy="125" r="4"/><circle cx="440" cy="125" r="4"/><circle cx="490" cy="125" r="4"/><circle cx="415" cy="150" r="4"/><circle cx="465" cy="150" r="4"/><circle cx="515" cy="150" r="4"/><circle cx="390" cy="175" r="4"/><circle cx="440" cy="175" r="4"/><circle cx="490" cy="175" r="4"/><circle cx="540" cy="175" r="4"/><circle cx="415" cy="200" r="4"/><circle cx="465" cy="200" r="4"/><circle cx="515" cy="200" r="4"/></g>
+<text class="sm" x="390" y="222">sub-rooms joined at facing doors</text>
+<text x="560" y="70">Each room at each</text><text x="560" y="88">level becomes its</text><text x="560" y="106">doors plus a table</text><text x="560" y="124">of door-to-door</text><text x="560" y="142">distances.</text>
+<text class="acct" x="560" y="172">Dijkstra over the</text><text class="acct" x="560" y="190">sub-rooms' doors</text><text class="acct" x="560" y="208">builds level L.</text>
+</svg><figcaption>A 3 × 3 version of the idea; the real rooms are larger. Each (room, level) table is computed once, and the real input keeps every block to at most four doors. Made-up layout.</figcaption></figure>
+<div class="cols"><div>
+<h3>The problem</h3><p>A set of room types, each with a small maze and a template saying which room types make up its grid. Substituting templates level after level, nine levels deep, gives a map trillions of cells across. Part 1 asks for the shortest path from the left edge to the right. Part 2 is the traditional last-day star, given for having all the others.</p>
+<h3>The solution</h3><p>Never build the map. Reduce every block to its boundary doors and a table of shortest distances between them. Level 0 tables come from BFS inside each small maze. A level L block is a grid of level L − 1 blocks: run Dijkstra over their doors, using their tables inside a block and one step across facing doors. Memoise per (room, level). A quick Python check first confirmed that every block keeps at most four doors.</p>
+</div><aside class="learn"><h3>Algorithm to learn</h3><p><b>Hierarchical shortest paths by boundary compression.</b> If a region only touches the rest through a few doors, replace its inside with a door-to-door distance table and plan on the doors. This is the idea behind portal graphs and contraction hierarchies in route planners.</p><p>Cost: rooms × levels × small Dijkstras; 0.45 s.</p></aside></div>
+</section>
+<section class="band notes" id="notes">
+<h2>Notes</h2>
+<ul>
+<li>The puzzles are by Eric Wastl at <a href="https://adventofcode.com/2026">adventofcode.com</a>. This page describes them in its own words and draws its own small made-up examples. It contains no puzzle text, inputs or answers, as the site asks.</li>
+<li>How it ran: a scheduled task in the Claude desktop app woke a few minutes before each unlock. An orchestrator started a solver subagent and worked on its own approach in parallel as an advisor. The solver submitted through a guarded <code>mix aoc.submit</code> and opened a pull request; the owner reviews and merges each one.</li>
+<li>Python appeared twice, as a quick check before the Elixir: the linear solve on day 7 and the door count on day 12. Every submitted answer came from Elixir.</li>
+<li>The solutions are in <code>lib/2026/</code>, and the algorithm notes the runner collected are in <code>toolbox/</code>.</li>
+</ul>
+</section>
+</body></html>
